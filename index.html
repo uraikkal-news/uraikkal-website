@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
+    <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#ffffff">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>URAIKKAL | உரைக்கல் - நிமிர்ந்துநில்</title>
@@ -1377,6 +1379,14 @@ db.auth.onAuthStateChange(()=>{
     renderRoute();
 })();
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js")
+            .then(() => console.log("URAIKKAL App Ready"))
+            .catch(error => console.error("Service Worker Error:", error));
+    });
+}
+</script>
 </body>
 </html>
