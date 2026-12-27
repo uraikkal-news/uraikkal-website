@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "uraikkal-v1";
+const CACHE_NAME = "uraikkal-v2";
 
 const APP_FILES = [
   "/",
