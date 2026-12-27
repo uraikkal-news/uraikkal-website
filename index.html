@@ -9,21 +9,36 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#222}
 header{
-  background:
-    linear-gradient(rgba(16,43,70,0.82),rgba(16,43,70,0.90)),
-    url("https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg");
-  background-size:cover;
-  background-position:center;
+  background-color:#ffffff;
+ background-image:
+  linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.45)),
+  url("https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg");
   background-repeat:no-repeat;
-  color:white;
+  background-position:center;
+  background-size:contain;
+  color:#102b46;
   text-align:center;
   padding:25px 15px;
-}
-.site-logo{width:260px;height:180px;max-width:90%;object-fit:contain;display:block;margin:0 auto 15px}
+  border-bottom:1px solid #e5e5e5;
+}.site-logo{width:260px;height:180px;max-width:90%;object-fit:contain;display:block;margin:0 auto 15px}
 .brand{font-size:30px;font-weight:bold;letter-spacing:1px}
-.tagline{font-size:18px;margin-top:10px;color:#f5d76e}
+.tagline{
+  font-size:18px;
+  margin-top:10px;
+  color:#102b46;
+  font-weight:600;
+}
 .editor{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 5px}
-.editor-photo{width:150px;height:150px;border-radius:50%;object-fit:contain;object-position:center;background:white;border:3px solid white;flex-shrink:0}
+.editor-photo{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:contain;
+  object-position:center;
+  background:white;
+  border:3px solid #d9dfe6;
+  flex-shrink:0;
+}
 .editor-name{text-align:left;line-height:1.7;font-size:15px}
 .top{background:white;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 button{padding:10px 15px;border:0;border-radius:5px;background:#102b46;color:white;cursor:pointer;margin:3px;font-size:14px}
@@ -45,19 +60,37 @@ h2{color:#102b46;margin-top:30px}
 .news-date{font-size:12px;color:#777}
 .news-content{line-height:1.7;white-space:pre-wrap}
 footer{
-  background:
-    linear-gradient(rgba(16,43,70,0.88),rgba(16,43,70,0.92)),
-    url("https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg");
-  background-size:cover;
-  background-position:center;
+.footer-links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+  margin:15px 0;
+}
+
+.footer-links a{
+  color:#102b46;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.footer-links a:hover{
+  text-decoration:underline;
+}
+  background-color:#ffffff;
+  background-image:
+  linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.45)),
+  url("https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg");
   background-repeat:no-repeat;
-  color:white;
+  background-position:center;
+  background-size:contain;
+  color:#333333;
   text-align:center;
-  padding:25px 12px;
+  padding:30px 12px;
   margin-top:35px;
   line-height:1.8;
-}
-.panel{background:white;padding:22px;border-radius:8px;margin:20px 0;box-shadow:0 2px 8px #0001}
+  border-top:1px solid #e5e5e5;
+}.panel{background:white;padding:22px;border-radius:8px;margin:20px 0;box-shadow:0 2px 8px #0001}
 .panel h2{margin-top:0}
 .form-group{margin:14px 0}
 .form-group label{display:block;font-weight:bold;margin-bottom:6px;color:#102b46}
@@ -228,6 +261,7 @@ main{padding:12px}.article-view{padding:15px}.article-view h1{font-size:23px}
   <a href="editorial.html" data-ta="செய்திக் கொள்கை" data-en="Editorial Policy">செய்திக் கொள்கை</a>
 </div>
 <p id="footerCopyright">© 2026 URAIKKAL. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+  </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // SUPABASE CONNECTION
