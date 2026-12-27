@@ -6,21 +6,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="URAIKKAL - தமிழ் மற்றும் ஆங்கில செய்தி இணையதளம்">
   <title>URAIKKAL | நிமிர்ந்துநில்</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f5f6f8;
       color: #172033;
     }
+
     header {
       background: #102b46;
       color: white;
-      padding: 22px 6%;
+      padding: 25px 6%;
     }
-    .brand { font-size: 32px; font-weight: bold; letter-spacing: 2px; }
-    .tagline { color: #f3c75b; margin-top: 5px; }
+
+    .brand {
+      font-size: 34px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .tagline {
+      color: #f3c75b;
+      margin-top: 5px;
+    }
+
+    .editor {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid #496078;
+      font-size: 15px;
+      line-height: 1.9;
+      color: #ffffff;
+    }
+
     nav {
       background: #173d60;
       padding: 13px 6%;
@@ -28,7 +52,13 @@
       gap: 22px;
       flex-wrap: wrap;
     }
-    nav a { color: white; text-decoration: none; font-weight: bold; }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
     .top {
       display: flex;
       justify-content: space-between;
@@ -38,14 +68,25 @@
       gap: 12px;
       background: white;
     }
+
     button, input {
       padding: 10px 14px;
       border: 1px solid #d5dbe3;
       border-radius: 5px;
       font-size: 15px;
     }
-    button { cursor: pointer; background: #e9ad35; }
-    main { max-width: 1150px; margin: 30px auto; padding: 0 18px; }
+
+    button {
+      cursor: pointer;
+      background: #e9ad35;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
     .breaking {
       background: #a91f2b;
       color: white;
@@ -53,7 +94,12 @@
       font-weight: bold;
       border-radius: 5px;
     }
-    h2 { border-left: 5px solid #e9ad35; padding-left: 12px; }
+
+    h2 {
+      border-left: 5px solid #e9ad35;
+      padding-left: 12px;
+    }
+
     .welcome {
       background: white;
       padding: 35px 25px;
@@ -61,12 +107,18 @@
       border-radius: 8px;
       text-align: center;
     }
-    .welcome h1 { font-size: 34px; margin-bottom: 8px; }
+
+    .welcome h1 {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
     .news-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 18px;
     }
+
     .news-card {
       background: white;
       border-radius: 8px;
@@ -74,7 +126,11 @@
       min-height: 130px;
       box-shadow: 0 2px 8px #0000000c;
     }
-    .news-card h3 { margin-top: 0; }
+
+    .news-card h3 {
+      margin-top: 0;
+    }
+
     footer {
       background: #102b46;
       color: white;
@@ -82,21 +138,47 @@
       padding: 25px;
       margin-top: 45px;
     }
+
+    @media (max-width: 600px) {
+      .brand {
+        font-size: 28px;
+      }
+
+      .welcome h1 {
+        font-size: 27px;
+      }
+
+      nav {
+        gap: 14px;
+      }
+    }
   </style>
 </head>
+
 <body>
 
 <header>
   <div class="brand">URAIKKAL | உரைக்கல்</div>
-  <div class="tagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</div>
+
+  <div class="tagline">
+    நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்
+  </div>
+
+  <div class="editor">
+    <div>ஆசிரியர்: வினோத் ராமகிருஷ்ணன்</div>
+    <div>Editor: Vinoth Ramakrishnan</div>
+  </div>
 </header>
 
 <div class="top">
   <strong id="date">தமிழ் செய்திகளின் புதிய வாசல்</strong>
+
   <div>
     <button onclick="setLanguage('ta')">தமிழ்</button>
     <button onclick="setLanguage('en')">English</button>
-    <button onclick="alert('Login வசதி விரைவில்!')">Login / Register</button>
+    <button onclick="alert('Login வசதி விரைவில்!')">
+      Login / Register
+    </button>
   </div>
 </div>
 
@@ -112,6 +194,7 @@
 </nav>
 
 <main>
+
   <div class="breaking" id="breaking">
     BREAKING NEWS | முக்கிய செய்திகள் விரைவில்...
   </div>
@@ -125,34 +208,42 @@
   <h2 id="latest">சமீபத்திய செய்திகள் / Latest News</h2>
 
   <div class="news-grid">
+
     <div class="news-card" id="tamil">
       <h3>தமிழ்நாடு / Tamil Nadu</h3>
       <p>செய்திகள் விரைவில் இங்கே வெளியாகும்.</p>
     </div>
+
     <div class="news-card" id="india">
       <h3>இந்தியா / India</h3>
       <p>National news will appear here.</p>
     </div>
+
     <div class="news-card" id="world">
       <h3>உலகம் / World</h3>
       <p>International news will appear here.</p>
     </div>
+
     <div class="news-card" id="politics">
       <h3>அரசியல் / Politics</h3>
       <p>Political news will appear here.</p>
     </div>
+
     <div class="news-card" id="cinema">
       <h3>சினிமா / Cinema</h3>
       <p>Entertainment news will appear here.</p>
     </div>
+
     <div class="news-card" id="sports">
       <h3>விளையாட்டு / Sports</h3>
       <p>Sports news will appear here.</p>
     </div>
+
     <div class="news-card" id="business">
       <h3>வணிகம் / Business</h3>
       <p>Business news will appear here.</p>
     </div>
+
   </div>
 </main>
 
@@ -165,14 +256,26 @@
 <script>
   function setLanguage(lang) {
     document.documentElement.lang = lang;
+
     document.getElementById('welcomeTitle').textContent =
-      lang === 'ta' ? 'உரைக்கல் — நிமிர்ந்துநில்' : 'URAIKKAL — Stand Tall';
+      lang === 'ta'
+        ? 'உரைக்கல் — நிமிர்ந்துநில்'
+        : 'URAIKKAL — Stand Tall';
+
     document.getElementById('welcomeText').textContent =
-      lang === 'ta' ? 'இது வெளிச்சத்தின் வாசல்' : 'The Gateway to Light';
+      lang === 'ta'
+        ? 'இது வெளிச்சத்தின் வாசல்'
+        : 'The Gateway to Light';
+
     document.getElementById('latest').textContent =
-      lang === 'ta' ? 'சமீபத்திய செய்திகள் / Latest News' : 'Latest News';
+      lang === 'ta'
+        ? 'சமீபத்திய செய்திகள் / Latest News'
+        : 'Latest News';
+
     document.getElementById('breaking').textContent =
-      lang === 'ta' ? 'முக்கிய செய்திகள் விரைவில்...' : 'BREAKING NEWS | Coming soon...';
+      lang === 'ta'
+        ? 'முக்கிய செய்திகள் விரைவில்...'
+        : 'BREAKING NEWS | Coming soon...';
   }
 </script>
 
