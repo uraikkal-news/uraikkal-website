@@ -66,6 +66,51 @@ nav{gap:12px}
 nav a{font-size:13px}
 main{padding:12px}
 }
+  /* Individual Article Page */
+.article-view {
+  display: none;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.article-view img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.article-view h1 {
+  font-size: 30px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.article-content {
+  font-size: 18px;
+  line-height: 2;
+  white-space: pre-wrap;
+}
+
+.article-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.article-actions a,
+.article-back {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -199,6 +244,7 @@ alt="Editor Vinoth Ramakrishnan">
 </section>
 
 <h2 id="latest">சமீபத்திய செய்திகள்</h2>
+  <div id="articleView" class="article-view"></div>
 <div id="publicNews" class="news-grid">
 <div class="empty" id="loadingMessage">செய்திகள் ஏற்றப்படுகின்றன...</div>
 </div>
@@ -633,45 +679,143 @@ newsCache = data || [];
 renderPublicNews(newsCache);
 }
 
-// DISPLAY NEWS IN SELECTED LANGUAGE ONLY
+// DISPLAY NEWS AND INDIVIDUAL ARTICLE PAGES
+
+let currentArticleId = null;
+
 function renderPublicNews(news) {
-const container = document.getElementById("publicNews");
-if (!news || news.length === 0) {
-container.innerHTML = '<div class="empty">' + escapeHTML(t("empty")) + '</div>';
-return;
+  const container = document.getElementById("publicNews");
+
+  if (!news || news.length === 0) {
+    container.innerHTML = '<div class="empty">' + escapeHTML(t("empty")) + '</div>';
+    return;
+  }
+
+  const visibleNews = news.filter(item =>
+    currentLanguage === "ta"
+      ? (item.title_ta || item.content_ta)
+      : (item.title_en || item.content_en)
+  );
+
+  if (!visibleNews.length) {
+    container.innerHTML = '<div class="empty">' +
+      escapeHTML(currentLanguage === "ta" ? t("noTamil") : t("noEnglish")) +
+      '</div>';
+    return;
+  }
+
+  container.innerHTML = visibleNews.map(item => {
+    const title = currentLanguage === "ta" ? item.title_ta : item.title_en;
+    const content = currentLanguage === "ta" ? item.content_ta : item.content_en;
+    const date = item.published_at
+      ? new Date(item.published_at).toLocaleDateString(currentLanguage === "ta" ? "ta-IN" : "en-IN")
+      : "";
+
+    const preview = (content || "").slice(0, 180);
+
+    return `
+      <article class="news-card">
+        ${item.image_url ? `<img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(title || "")}" loading="lazy">` : ""}
+        <h3>${escapeHTML(title || "")}</h3>
+        <p><strong>${escapeHTML(categoryName(item.category))}</strong></p>
+        <p class="news-date">${escapeHTML(date)}</p>
+        <p class="news-content">${escapeHTML(preview)}${content && content.length > 180 ? "..." : ""}</p>
+        <button onclick="openArticle('${item.id}')">
+          ${currentLanguage === "ta" ? "முழுச் செய்தியைப் படிக்க" : "Read Full Article"}
+        </button>
+      </article>
+    `;
+  }).join("");
 }
 
-const visibleNews = news.filter(item =>
-currentLanguage === "ta"
-? (item.title_ta || item.content_ta)
-: (item.title_en || item.content_en)
-);
-
-if (!visibleNews.length) {
-container.innerHTML = '<div class="empty">' +
-escapeHTML(currentLanguage === "ta" ? t("noTamil") : t("noEnglish")) +
-'</div>';
-return;
+function openArticle(id) {
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.searchParams.set("article", id);
+  history.pushState({}, "", url);
+  renderRoute();
 }
 
-container.innerHTML = visibleNews.map(item => {
-const title = currentLanguage === "ta" ? item.title_ta : item.title_en;
-const content = currentLanguage === "ta" ? item.content_ta : item.content_en;
-const date = item.published_at
-? new Date(item.published_at).toLocaleDateString(currentLanguage === "ta" ? "ta-IN" : "en-IN")
-: "";
-
-return `
-<article class="news-card">
-${item.image_url ? `<img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(title)}" loading="lazy">` : ""}
-<h3>${escapeHTML(title)}</h3>
-<p><strong>${escapeHTML(categoryName(item.category))}</strong></p>
-<p class="news-date">${escapeHTML(date)}</p>
-<p class="news-content">${escapeHTML(content || "")}</p>
-</article>
-`;
-}).join("");
+function closeArticle() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("article");
+  history.pushState({}, "", url);
+  renderRoute();
 }
+
+function renderArticle() {
+  const article = newsCache.find(item => item.id === currentArticleId);
+  const view = document.getElementById("articleView");
+
+  if (!article) {
+    view.innerHTML = '<p>Article not found.</p>';
+    return;
+  }
+
+  const title = currentLanguage === "ta" ? article.title_ta : article.title_en;
+  const content = currentLanguage === "ta" ? article.content_ta : article.content_en;
+
+  if (!title && !content) {
+    view.innerHTML = '<p>' +
+      (currentLanguage === "ta" ? "இந்தச் செய்தியின் ஆங்கிலப் பதிப்பு கிடைக்கவில்லை." : "English version not available.") +
+      '</p>';
+    return;
+  }
+
+  const date = article.published_at
+    ? new Date(article.published_at).toLocaleDateString(currentLanguage === "ta" ? "ta-IN" : "en-IN")
+    : "";
+
+  const shareUrl = window.location.href;
+
+  view.innerHTML = `
+    <button class="article-back" onclick="closeArticle()">
+      ${currentLanguage === "ta" ? "← செய்திகளுக்குத் திரும்பு" : "← Back to News"}
+    </button>
+
+    <h1>${escapeHTML(title || "")}</h1>
+    <p><strong>${escapeHTML(categoryName(article.category))}</strong></p>
+    <p class="news-date">${escapeHTML(date)}</p>
+
+    ${article.image_url ? `<img src="${escapeHTML(article.image_url)}" alt="${escapeHTML(title || "")}">` : ""}
+
+    <div class="article-content">${escapeHTML(content || "")}</div>
+
+    <div class="article-actions">
+      <a href="https://wa.me/?text=${encodeURIComponent((title || "") + " " + shareUrl)}" target="_blank" rel="noopener">WhatsApp Share</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">Facebook Share</a>
+    </div>
+  `;
+}
+
+function renderRoute() {
+  const params = new URLSearchParams(window.location.search);
+  currentArticleId = params.get("article");
+
+  const list = document.getElementById("publicNews");
+  const heading = document.getElementById("latest");
+  const articleView = document.getElementById("articleView");
+
+  if (currentArticleId) {
+    list.style.display = "none";
+    if (heading) heading.style.display = "none";
+    articleView.style.display = "block";
+    renderArticle();
+  } else {
+    list.style.display = "";
+    if (heading) heading.style.display = "";
+    articleView.style.display = "none";
+    if (currentArticleId) {
+  renderArticle();
+} else {
+  renderPublicNews(newsCache);
+}
+  }
+
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("popstate", renderRoute);
 
 // AUTH STATE
 db.auth.onAuthStateChange(() => {
@@ -680,10 +824,10 @@ setTimeout(() => checkAdmin(),0);
 
 // START WEBSITE
 (async function startWebsite() {
-setLanguage(currentLanguage);
-await checkAdmin();
-await loadPublicNews();
-})();
-</script>
+  setLanguage(currentLanguage);
+  await checkAdmin();
+  await loadPublicNews();
+  renderRoute();
+})();</script>
 </body>
 </html>
