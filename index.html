@@ -200,14 +200,12 @@ main{padding:12px}.article-view{padding:15px}.article-view h1{font-size:23px}
 <p><strong>URAIKKAL | உரைக்கல்</strong></p>
 <p id="footerTagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
   <div class="footer-links">
-  <a href="about.html">About Us | எங்களைப் பற்றி</a>
-  <a href="contact.html">Contact Us | தொடர்புக்கு</a>
-  <a href="privacy.html">Privacy Policy | தனியுரிமை</a>
-  <a href="editorial.html">Editorial Policy | செய்திக் கொள்கை</a>
+  <a href="about.html" data-ta="எங்களைப் பற்றி" data-en="About Us">எங்களைப் பற்றி</a>
+  <a href="contact.html" data-ta="தொடர்புக்கு" data-en="Contact Us">தொடர்புக்கு</a>
+  <a href="privacy.html" data-ta="தனியுரிமைக் கொள்கை" data-en="Privacy Policy">தனியுரிமைக் கொள்கை</a>
+  <a href="editorial.html" data-ta="செய்திக் கொள்கை" data-en="Editorial Policy">செய்திக் கொள்கை</a>
 </div>
-<p>© 2026 URAIKKAL. All Rights Reserved.</p>
-</footer>
-
+<p id="footerCopyright">© 2026 URAIKKAL. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // SUPABASE CONNECTION
@@ -283,7 +281,14 @@ function setLanguage(lang){
   document.getElementById("welcomeSubtext").textContent=d.welcomeSub;
   document.getElementById("latest").textContent=d.latest;
   document.getElementById("footerTagline").textContent=d.tagline;
+document.querySelectorAll(".footer-links a").forEach(link=>{
+  link.textContent=link.dataset[lang];
+});
 
+document.getElementById("footerCopyright").textContent =
+  lang==="ta"
+    ? "© 2026 URAIKKAL. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+    : "© 2026 URAIKKAL. All Rights Reserved.";
   document.querySelectorAll("#categoryNav a").forEach(link=>{
     link.textContent=link.dataset[lang];
   });
