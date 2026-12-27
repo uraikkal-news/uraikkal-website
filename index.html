@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>URAIKKAL | உரைக்கல் - நிமிர்ந்துநில்</title>
-<meta name="description" content="URAIKKAL - தமிழ் மற்றும் ஆங்கில செய்திகளின் புதிய வாசல்.">
+<meta name="description" content="URAIKKAL - தமிழ் மற்றும் ஆங்கில செய்தி இணையதளம்">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#222}
@@ -21,6 +21,7 @@ header{background:#102b46;color:white;text-align:center;padding:25px 15px}
 button{padding:10px 15px;border:0;border-radius:5px;background:#102b46;color:white;cursor:pointer;margin:3px;font-size:14px}
 button:hover{background:#d69b22}
 button:disabled{opacity:.5;cursor:not-allowed}
+.lang-button.active{background:#d69b22;color:#172536}
 nav{background:#d69b22;padding:13px;display:flex;justify-content:center;flex-wrap:wrap;gap:18px}
 nav a{color:#172536;text-decoration:none;font-weight:bold}
 nav a:hover{color:white}
@@ -54,7 +55,6 @@ textarea{min-height:110px;resize:vertical}
 .admin-item h3{margin:0 0 8px;color:#102b46}
 .admin-actions{margin-top:10px}
 .empty{text-align:center;color:#666;padding:25px}
-.small-note{font-size:13px;color:#666;line-height:1.6}
 @media(max-width:600px){
 .site-logo{width:220px;height:150px}
 .brand{font-size:23px}
@@ -75,548 +75,615 @@ main{padding:12px}
 src="ChatGPT%20Image%20Dec%2027%2C%202026%2C%2008_37_42%20PM.webp"
 alt="URAIKKAL Logo">
 <div class="brand">URAIKKAL | உரைக்கல்</div>
-<div class="tagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</div>
+<div class="tagline" id="tagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</div>
 <div class="editor">
 <img class="editor-photo"
 src="Vinoth%20Ramakrishnan.jpg"
 alt="Editor Vinoth Ramakrishnan">
 <div class="editor-name">
-<div>ஆசிரியர்: வினோத் ராமகிருஷ்ணன்</div>
-<div><strong>Editor: Vinoth Ramakrishnan</strong></div>
+<div id="editorLabel">ஆசிரியர்: வினோத் ராமகிருஷ்ணன்</div>
 </div>
 </div>
 </header>
 
 <div class="top">
-<strong id="date">தமிழ் செய்திகளின் புதிய வாசல்</strong>
+<strong id="topMessage">தமிழ் செய்திகளின் புதிய வாசல்</strong>
 <div>
-<button onclick="setLanguage('ta')">தமிழ்</button>
-<button onclick="setLanguage('en')">English</button>
-<button onclick="showLogin()">Admin Login</button>
+<button id="taButton" class="lang-button active" onclick="setLanguage('ta')">தமிழ்</button>
+<button id="enButton" class="lang-button" onclick="setLanguage('en')">English</button>
 </div>
 </div>
 
 <nav>
-<a href="#">முகப்பு / Home</a>
-<a href="#latest">தமிழ்நாடு / Tamil Nadu</a>
-<a href="#latest">இந்தியா / India</a>
-<a href="#latest">உலகம் / World</a>
-<a href="#latest">அரசியல் / Politics</a>
-<a href="#latest">சினிமா / Cinema</a>
-<a href="#latest">விளையாட்டு / Sports</a>
-<a href="#latest">வணிகம் / Business</a>
+<a href="#" data-ta="முகப்பு" data-en="Home">முகப்பு</a>
+<a href="#latest" data-ta="தமிழ்நாடு" data-en="Tamil Nadu">தமிழ்நாடு</a>
+<a href="#latest" data-ta="இந்தியா" data-en="India">இந்தியா</a>
+<a href="#latest" data-ta="உலகம்" data-en="World">உலகம்</a>
+<a href="#latest" data-ta="அரசியல்" data-en="Politics">அரசியல்</a>
+<a href="#latest" data-ta="சினிமா" data-en="Cinema">சினிமா</a>
+<a href="#latest" data-ta="விளையாட்டு" data-en="Sports">விளையாட்டு</a>
+<a href="#latest" data-ta="வணிகம்" data-en="Business">வணிகம்</a>
 </nav>
 
 <main>
-
-<div class="breaking" id="breaking">
-BREAKING NEWS | முக்கிய செய்திகள்
-</div>
+<div class="breaking" id="breaking">முக்கிய செய்திகள்</div>
 
 <section class="welcome">
 <h1 id="welcomeTitle">உரைக்கல் — நிமிர்ந்துநில்</h1>
 <p id="welcomeText">இது வெளிச்சத்தின் வாசல்</p>
-<p>உண்மையான செய்திகள் • நேர்மையான பார்வை</p>
+<p id="welcomeSubtext">உண்மையான செய்திகள் • நேர்மையான பார்வை</p>
 </section>
 
 <section id="loginPanel" class="panel hidden">
-<h2>Admin Login | நிர்வாகி உள்நுழைவு</h2>
-<p>URAIKKAL நிர்வாகி மட்டுமே உள்நுழைய முடியும்.</p>
+<h2 id="loginHeading">நிர்வாகி உள்நுழைவு</h2>
+<p id="loginDescription">URAIKKAL நிர்வாகி மட்டுமே உள்நுழைய முடியும்.</p>
 <form id="loginForm">
 <div class="form-group">
-<label>Admin Email</label>
-<input type="email" id="loginEmail" required
-placeholder="Enter admin email">
+<label id="loginEmailLabel" for="loginEmail">நிர்வாகி மின்னஞ்சல்</label>
+<input type="email" id="loginEmail" required placeholder="Enter admin email">
 </div>
-<button class="primary" type="submit" id="loginButton">
-Send Login Link
-</button>
+<button class="primary" type="submit" id="loginButton">Login Link அனுப்பவும்</button>
 </form>
 <div id="loginMessage" class="message hidden"></div>
-<button onclick="hideLogin()">Close</button>
+<button onclick="hideLogin()" id="closeLoginButton">மூடு</button>
 </section>
 
 <section id="adminPanel" class="hidden">
-
 <div class="panel">
-<h2>URAIKKAL Admin Dashboard</h2>
+<h2 id="dashboardHeading">URAIKKAL நிர்வாகப் பலகை</h2>
 <p id="adminEmailDisplay"></p>
-<button class="danger" onclick="logout()">Logout</button>
+<button class="danger" onclick="logout()" id="logoutButton">வெளியேறு</button>
 </div>
 
 <div class="panel">
-<h2 id="formHeading">Add New News | புதிய செய்தி சேர்க்க</h2>
-
+<h2 id="formHeading">புதிய செய்தி சேர்க்க</h2>
 <form id="newsForm">
 <input type="hidden" id="editId">
 
 <div class="form-group">
-<label>News Title - Tamil *</label>
-<input type="text" id="titleTa" required
-placeholder="தமிழில் செய்தி தலைப்பு">
+<label id="titleTaLabel" for="titleTa">செய்தி தலைப்பு - தமிழ் *</label>
+<input type="text" id="titleTa" required placeholder="தமிழில் செய்தி தலைப்பு">
 </div>
 
 <div class="form-group">
-<label>News Title - English</label>
-<input type="text" id="titleEn"
-placeholder="English news title">
+<label id="titleEnLabel" for="titleEn">செய்தி தலைப்பு - ஆங்கிலம்</label>
+<input type="text" id="titleEn" placeholder="English news title">
 </div>
 
 <div class="form-group">
-<label>Category | செய்தி வகை *</label>
+<label id="categoryLabel" for="category">செய்தி வகை *</label>
 <select id="category" required>
-<option value="தமிழ்நாடு">தமிழ்நாடு / Tamil Nadu</option>
-<option value="இந்தியா">இந்தியா / India</option>
-<option value="உலகம்">உலகம் / World</option>
-<option value="அரசியல்">அரசியல் / Politics</option>
-<option value="சினிமா">சினிமா / Cinema</option>
-<option value="விளையாட்டு">விளையாட்டு / Sports</option>
-<option value="வணிகம்">வணிகம் / Business</option>
+<option value="தமிழ்நாடு">தமிழ்நாடு</option>
+<option value="இந்தியா">இந்தியா</option>
+<option value="உலகம்">உலகம்</option>
+<option value="அரசியல்">அரசியல்</option>
+<option value="சினிமா">சினிமா</option>
+<option value="விளையாட்டு">விளையாட்டு</option>
+<option value="வணிகம்">வணிகம்</option>
 </select>
 </div>
 
 <div class="form-group">
-<label>News Content - Tamil *</label>
-<textarea id="contentTa" required
-placeholder="செய்தியின் முழு விவரங்களை இங்கே எழுதவும்"></textarea>
+<label id="contentTaLabel" for="contentTa">செய்தி விவரம் - தமிழ் *</label>
+<textarea id="contentTa" required placeholder="செய்தியின் முழு விவரங்களை இங்கே எழுதவும்"></textarea>
 </div>
 
 <div class="form-group">
-<label>News Content - English</label>
-<textarea id="contentEn"
-placeholder="Enter English news content"></textarea>
+<label id="contentEnLabel" for="contentEn">செய்தி விவரம் - ஆங்கிலம்</label>
+<textarea id="contentEn" placeholder="Enter English news content"></textarea>
 </div>
 
 <div class="form-group">
-<label>Image URL (Optional)</label>
-<input type="url" id="imageUrl"
-placeholder="https://example.com/image.jpg">
+<label id="imageLabel" for="imageUrl">படத்தின் URL (விருப்பம்)</label>
+<input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
 </div>
 
 <div class="form-group">
-<label>Publish Status</label>
+<label id="statusLabel" for="status">வெளியீட்டு நிலை</label>
 <select id="status">
-<option value="draft">Save as Draft</option>
-<option value="published">Publish Now</option>
+<option value="draft" id="draftOption">வரைவாக சேமிக்க</option>
+<option value="published" id="publishOption">இப்போது வெளியிடு</option>
 </select>
 </div>
 
-<button type="submit" class="success" id="saveButton">
-Save News
-</button>
-<button type="button" onclick="resetNewsForm()">Clear Form</button>
+<button type="submit" class="success" id="saveButton">செய்தியை சேமிக்க</button>
+<button type="button" onclick="resetNewsForm()" id="clearButton">படிவத்தை அழிக்க</button>
 </form>
-
 <div id="saveMessage" class="message hidden"></div>
 </div>
 
 <div class="panel">
-<h2>Manage News | செய்திகளை நிர்வகிக்க</h2>
-<div id="adminNewsList">
-Loading...
-</div>
+<h2 id="manageHeading">செய்திகளை நிர்வகிக்க</h2>
+<div id="adminNewsList">ஏற்றப்படுகிறது...</div>
 </div>
 </section>
 
-<h2 id="latest">சமீபத்திய செய்திகள் / Latest News</h2>
+<h2 id="latest">சமீபத்திய செய்திகள்</h2>
 <div id="publicNews" class="news-grid">
-<div class="empty">செய்திகள் ஏற்றப்படுகின்றன...</div>
+<div class="empty" id="loadingMessage">செய்திகள் ஏற்றப்படுகின்றன...</div>
 </div>
-
 </main>
 
 <footer>
 <p><strong>URAIKKAL | உரைக்கல்</strong></p>
-<p>நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
+<p id="footerTagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
 <p>© 2026 URAIKKAL. All Rights Reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 // SUPABASE CONNECTION
 const SUPABASE_URL = "https://jyyfntdpvevcsaieirof.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-Au5DLSF-zvB6Fk-nojGqA_IK9TC0Qt";
 const ADMIN_EMAIL = "skvfamily.2025@gmail.com";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let currentLanguage = "ta";
+let currentLanguage = localStorage.getItem("uraikkal-language") || "ta";
 let newsCache = [];
+let adminCache = [];
+
+const translations = {
+ta: {
+tagline:"நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்",
+editor:"ஆசிரியர்: வினோத் ராமகிருஷ்ணன்",
+top:"தமிழ் செய்திகளின் புதிய வாசல்",
+breaking:"முக்கிய செய்திகள்",
+welcomeTitle:"உரைக்கல் — நிமிர்ந்துநில்",
+welcomeText:"இது வெளிச்சத்தின் வாசல்",
+welcomeSub:"உண்மையான செய்திகள் • நேர்மையான பார்வை",
+latest:"சமீபத்திய செய்திகள்",
+loginHeading:"நிர்வாகி உள்நுழைவு",
+loginDescription:"URAIKKAL நிர்வாகி மட்டுமே உள்நுழைய முடியும்.",
+loginEmail:"நிர்வாகி மின்னஞ்சல்",
+sendLogin:"Login Link அனுப்பவும்",
+close:"மூடு",
+dashboard:"URAIKKAL நிர்வாகப் பலகை",
+logout:"வெளியேறு",
+formHeading:"புதிய செய்தி சேர்க்க",
+titleTa:"செய்தி தலைப்பு - தமிழ் *",
+titleEn:"செய்தி தலைப்பு - ஆங்கிலம்",
+category:"செய்தி வகை *",
+contentTa:"செய்தி விவரம் - தமிழ் *",
+contentEn:"செய்தி விவரம் - ஆங்கிலம்",
+image:"படத்தின் URL (விருப்பம்)",
+status:"வெளியீட்டு நிலை",
+draft:"வரைவாக சேமிக்க",
+publish:"இப்போது வெளியிடு",
+save:"செய்தியை சேமிக்க",
+update:"செய்தியை புதுப்பிக்க",
+clear:"படிவத்தை அழிக்க",
+manage:"செய்திகளை நிர்வகிக்க",
+loading:"செய்திகள் ஏற்றப்படுகின்றன...",
+empty:"செய்திகள் விரைவில் வெளியாகும்.",
+noEnglish:"இந்த செய்தியின் ஆங்கிலப் பதிப்பு இன்னும் கிடைக்கவில்லை.",
+noTamil:"இந்த செய்தியின் தமிழ் பதிப்பு இன்னும் கிடைக்கவில்லை.",
+published:"வெளியிடப்பட்டது",
+draftStatus:"வரைவு",
+edit:"திருத்து",
+delete:"நீக்கு",
+categoryNames:["தமிழ்நாடு","இந்தியா","உலகம்","அரசியல்","சினிமா","விளையாட்டு","வணிகம்"],
+loginDenied:"இந்த மின்னஞ்சலுக்கு நிர்வாகி அனுமதி இல்லை.",
+loginSent:"உள்நுழைவு இணைப்பு உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டுள்ளது.",
+saving:"சேமிக்கப்படுகிறது...",
+saved:"செய்தி வெற்றிகரமாக சேமிக்கப்பட்டது!",
+updated:"செய்தி வெற்றிகரமாக மாற்றப்பட்டது!",
+confirmDelete:"இந்த செய்தியை நிரந்தரமாக நீக்க வேண்டுமா?",
+deleted:"செய்தி வெற்றிகரமாக நீக்கப்பட்டது.",
+notFound:"செய்தி கிடைக்கவில்லை. பக்கத்தை மீண்டும் ஏற்றவும்.",
+loadingAdmin:"ஏற்றப்படுகிறது...",
+adminCategory:"செய்தி வகை",
+saveError:"சேமிப்பதில் பிழை: ",
+deleteError:"நீக்குவதில் பிழை: ",
+loggedAs:"உள்நுழைந்துள்ளவர்: "
+},
+en: {
+tagline:"Stand Tall — The Gateway to Light",
+editor:"Editor: Vinoth Ramakrishnan",
+top:"A new gateway to news",
+breaking:"BREAKING NEWS",
+welcomeTitle:"URAIKKAL — Stand Tall",
+welcomeText:"The Gateway to Light",
+welcomeSub:"True News • Honest Perspective",
+latest:"Latest News",
+loginHeading:"Administrator Login",
+loginDescription:"Only the URAIKKAL administrator can sign in.",
+loginEmail:"Administrator Email",
+sendLogin:"Send Login Link",
+close:"Close",
+dashboard:"URAIKKAL Admin Dashboard",
+logout:"Logout",
+formHeading:"Add New News",
+titleTa:"News Title - Tamil *",
+titleEn:"News Title - English",
+category:"News Category *",
+contentTa:"News Content - Tamil *",
+contentEn:"News Content - English",
+image:"Image URL (Optional)",
+status:"Publishing Status",
+draft:"Save as Draft",
+publish:"Publish Now",
+save:"Save News",
+update:"Update News",
+clear:"Clear Form",
+manage:"Manage News",
+loading:"Loading news...",
+empty:"News will be published soon.",
+noEnglish:"The English version of this story is not available yet.",
+noTamil:"The Tamil version of this story is not available yet.",
+published:"PUBLISHED",
+draftStatus:"DRAFT",
+edit:"Edit",
+delete:"Delete",
+categoryNames:["Tamil Nadu","India","World","Politics","Cinema","Sports","Business"],
+loginDenied:"This email is not authorised as an administrator.",
+loginSent:"The login link has been sent to your email.",
+saving:"Saving...",
+saved:"News saved successfully!",
+updated:"News updated successfully!",
+confirmDelete:"Are you sure you want to permanently delete this news?",
+deleted:"News deleted successfully.",
+notFound:"News not found. Please reload the page.",
+loadingAdmin:"Loading...",
+adminCategory:"Category",
+loginError:"Login Error: ",
+saveError:"Save Error: ",
+deleteError:"Delete Error: ",
+loggedAs:"Logged in as: "
+}
+};
+
+function t(key) {
+return translations[currentLanguage][key] || key;
+}
+
+function categoryName(category) {
+const categories = ["தமிழ்நாடு","இந்தியா","உலகம்","அரசியல்","சினிமா","விளையாட்டு","வணிகம்"];
+const index = categories.indexOf(category);
+return index >= 0 ? translations[currentLanguage].categoryNames[index] : category;
+}
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    }[char];
-  });
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
 }
 
+// COMPLETE LANGUAGE SWITCH
 function setLanguage(lang) {
-  currentLanguage = lang;
-  document.documentElement.lang = lang;
+currentLanguage = lang;
+localStorage.setItem("uraikkal-language", lang);
+document.documentElement.lang = lang;
 
-  document.getElementById("welcomeTitle").textContent =
-    lang === "ta" ? "உரைக்கல் — நிமிர்ந்துநில்" : "URAIKKAL — Stand Tall";
+const d = translations[lang];
+document.getElementById("tagline").textContent = d.tagline;
+document.getElementById("editorLabel").textContent = d.editor;
+document.getElementById("topMessage").textContent = d.top;
+document.getElementById("breaking").textContent = d.breaking;
+document.getElementById("welcomeTitle").textContent = d.welcomeTitle;
+document.getElementById("welcomeText").textContent = d.welcomeText;
+document.getElementById("welcomeSubtext").textContent = d.welcomeSub;
+document.getElementById("latest").textContent = d.latest;
+document.getElementById("footerTagline").textContent = d.tagline;
 
-  document.getElementById("welcomeText").textContent =
-    lang === "ta" ? "இது வெளிச்சத்தின் வாசல்" : "The Gateway to Light";
+document.querySelectorAll("nav a").forEach(link => {
+link.textContent = link.dataset[lang];
+});
 
-  document.getElementById("latest").textContent =
-    lang === "ta" ? "சமீபத்திய செய்திகள் / Latest News" : "Latest News";
+document.getElementById("loginHeading").textContent = d.loginHeading;
+document.getElementById("loginDescription").textContent = d.loginDescription;
+document.getElementById("loginEmailLabel").textContent = d.loginEmail;
+document.getElementById("loginButton").textContent = d.sendLogin;
+document.getElementById("closeLoginButton").textContent = d.close;
+document.getElementById("dashboardHeading").textContent = d.dashboard;
+document.getElementById("logoutButton").textContent = d.logout;
+document.getElementById("formHeading").textContent =
+document.getElementById("editId").value ? (lang === "ta" ? "செய்தியை மாற்ற" : "Edit News") : d.formHeading;
 
-  document.getElementById("breaking").textContent =
-    lang === "ta" ? "முக்கிய செய்திகள்" : "BREAKING NEWS";
+document.getElementById("titleTaLabel").textContent = d.titleTa;
+document.getElementById("titleEnLabel").textContent = d.titleEn;
+document.getElementById("categoryLabel").textContent = d.category;
+document.getElementById("contentTaLabel").textContent = d.contentTa;
+document.getElementById("contentEnLabel").textContent = d.contentEn;
+document.getElementById("imageLabel").textContent = d.image;
+document.getElementById("statusLabel").textContent = d.status;
+document.getElementById("draftOption").textContent = d.draft;
+document.getElementById("publishOption").textContent = d.publish;
+document.getElementById("saveButton").textContent =
+document.getElementById("editId").value ? d.update : d.save;
+document.getElementById("clearButton").textContent = d.clear;
+document.getElementById("manageHeading").textContent = d.manage;
 
-  renderPublicNews(newsCache);
+renderPublicNews(newsCache);
+if (adminCache.length) renderAdminNews();
+document.getElementById("taButton").classList.toggle("active", lang === "ta");
+document.getElementById("enButton").classList.toggle("active", lang === "en");
 }
 
+// LOGIN PANEL IS AVAILABLE ONLY THROUGH THE PRIVATE ADMIN URL
 function showLogin() {
-  document.getElementById("loginPanel").classList.remove("hidden");
-  document.getElementById("loginPanel").scrollIntoView({behavior:"smooth"});
+document.getElementById("loginPanel").classList.remove("hidden");
+document.getElementById("loginPanel").scrollIntoView({behavior:"smooth"});
 }
 
 function hideLogin() {
-  document.getElementById("loginPanel").classList.add("hidden");
+document.getElementById("loginPanel").classList.add("hidden");
 }
 
 function showMessage(id, message) {
-  const el = document.getElementById(id);
-  el.textContent = message;
-  el.classList.remove("hidden");
+const el = document.getElementById(id);
+el.textContent = message;
+el.classList.remove("hidden");
 }
 
 function hideMessage(id) {
-  document.getElementById(id).classList.add("hidden");
+document.getElementById(id).classList.add("hidden");
 }
 
-// SEND ADMIN LOGIN LINK
+// ADMIN LOGIN
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
+e.preventDefault();
+const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+const button = document.getElementById("loginButton");
 
-  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-  const button = document.getElementById("loginButton");
+if (email !== ADMIN_EMAIL) {
+showMessage("loginMessage", t("loginDenied"));
+return;
+}
 
-  if (email !== ADMIN_EMAIL) {
-    showMessage("loginMessage", "இந்த Email-க்கு Admin அனுமதி இல்லை.");
-    return;
-  }
+button.disabled = true;
+button.textContent = t("saving");
 
-  button.disabled = true;
-  button.textContent = "Sending...";
+try {
+const redirectURL = new URL(window.location.href);
+redirectURL.searchParams.set("admin", "1");
+redirectURL.hash = "";
 
-  try {
-    const redirectURL = window.location.origin + window.location.pathname + "#admin";
-
-    const {error} = await db.auth.signInWithOtp({
-      email: email,
-      options: {
-        emailRedirectTo: redirectURL,
-        shouldCreateUser: false
-      }
-    });
-
-    if (error) throw error;
-
-    showMessage(
-      "loginMessage",
-      "Login Link உங்கள் Gmail-க்கு அனுப்பப்பட்டுள்ளது. Email Rate Limit இருந்தால் சிறிது நேரம் காத்திருக்கவும்."
-    );
-  } catch(error) {
-    showMessage("loginMessage", "Login Error: " + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Send Login Link";
-  }
+const {error} = await db.auth.signInWithOtp({
+email:email,
+options:{
+emailRedirectTo:redirectURL.toString(),
+shouldCreateUser:false
+}
 });
 
-// CHECK SESSION AND ADMIN ACCESS
+if (error) throw error;
+showMessage("loginMessage", t("loginSent"));
+} catch(error) {
+showMessage("loginMessage", (currentLanguage === "ta" ? "உள்நுழைவு பிழை: " : "Login Error: ") + error.message);
+} finally {
+button.disabled = false;
+button.textContent = t("sendLogin");
+}
+});
+
+// CHECK ADMIN SESSION
 async function checkAdmin() {
-  const {data, error} = await db.auth.getSession();
+const {data,error} = await db.auth.getSession();
+if (error) {
+console.error(error);
+return;
+}
 
-  if (error) {
-    console.error(error);
-    return;
-  }
+const session = data.session;
+const isAdmin = session && session.user.email?.toLowerCase() === ADMIN_EMAIL;
+const adminRoute = new URLSearchParams(window.location.search).get("admin") === "1";
 
-  const session = data.session;
-
-  if (session && session.user.email?.toLowerCase() === ADMIN_EMAIL) {
-    document.getElementById("loginPanel").classList.add("hidden");
-    document.getElementById("adminPanel").classList.remove("hidden");
-    document.getElementById("adminEmailDisplay").textContent =
-      "Logged in as: " + session.user.email;
-
-    await loadAdminNews();
-  } else {
-    document.getElementById("adminPanel").classList.add("hidden");
-
-    if (session) {
-      await db.auth.signOut();
-      alert("இந்த Account-க்கு Admin அனுமதி இல்லை.");
-    }
-  }
+if (isAdmin) {
+document.getElementById("loginPanel").classList.add("hidden");
+document.getElementById("adminPanel").classList.remove("hidden");
+document.getElementById("adminEmailDisplay").textContent =
+t("loggedAs") + session.user.email;
+await loadAdminNews();
+} else {
+document.getElementById("adminPanel").classList.add("hidden");
+if (session) {
+await db.auth.signOut();
+}
+if (adminRoute) showLogin();
+}
 }
 
 async function logout() {
-  await db.auth.signOut();
-  document.getElementById("adminPanel").classList.add("hidden");
-  document.getElementById("loginPanel").classList.add("hidden");
-  alert("Admin Logout Successful");
+await db.auth.signOut();
+document.getElementById("adminPanel").classList.add("hidden");
+document.getElementById("loginPanel").classList.remove("hidden");
+alert(currentLanguage === "ta" ? "நிர்வாகி வெளியேறிவிட்டார்." : "Admin logged out.");
 }
 
 // SAVE NEWS
 document.getElementById("newsForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
+e.preventDefault();
 
-  const saveButton = document.getElementById("saveButton");
-  const editId = document.getElementById("editId").value;
+const saveButton = document.getElementById("saveButton");
+const editId = document.getElementById("editId").value;
+const status = document.getElementById("status").value;
+const oldItem = adminCache.find(item => item.id === editId);
 
-  const status = document.getElementById("status").value;
+const record = {
+title_ta:document.getElementById("titleTa").value.trim(),
+title_en:document.getElementById("titleEn").value.trim(),
+category:document.getElementById("category").value,
+content_ta:document.getElementById("contentTa").value.trim(),
+content_en:document.getElementById("contentEn").value.trim(),
+image_url:document.getElementById("imageUrl").value.trim() || null,
+status:status,
+published_at:status === "published" ? (oldItem?.published_at || new Date().toISOString()) : null,
+updated_at:new Date().toISOString()
+};
 
-  const record = {
-    title_ta: document.getElementById("titleTa").value.trim(),
-    title_en: document.getElementById("titleEn").value.trim(),
-    category: document.getElementById("category").value,
-    content_ta: document.getElementById("contentTa").value.trim(),
-    content_en: document.getElementById("contentEn").value.trim(),
-    image_url: document.getElementById("imageUrl").value.trim() || null,
-    status: status,
-    published_at: status === "published" ? new Date().toISOString() : null,
-    updated_at: new Date().toISOString()
-  };
+if (!record.title_ta || !record.content_ta) {
+showMessage("saveMessage", currentLanguage === "ta" ? "தமிழ் தலைப்பும் செய்தி விவரமும் கட்டாயம்." : "Tamil title and content are required.");
+return;
+}
 
-  if (!record.title_ta || !record.content_ta) {
-    showMessage("saveMessage", "தமிழ் தலைப்பும் செய்தி விவரமும் கட்டாயம்.");
-    return;
-  }
+saveButton.disabled = true;
+saveButton.textContent = t("saving");
 
-  saveButton.disabled = true;
-  saveButton.textContent = "Saving...";
+try {
+let result;
+if (editId) {
+result = await db.from("news").update(record).eq("id",editId);
+} else {
+result = await db.from("news").insert(record);
+}
+if (result.error) throw result.error;
 
-  try {
-    let result;
-
-    if (editId) {
-      result = await db.from("news")
-        .update(record)
-        .eq("id", editId);
-    } else {
-      result = await db.from("news").insert(record);
-    }
-
-    if (result.error) throw result.error;
-
-    showMessage("saveMessage",
-      editId ? "செய்தி வெற்றிகரமாக மாற்றப்பட்டது!" : "புதிய செய்தி சேமிக்கப்பட்டது!");
-
-    resetNewsForm();
-    await loadAdminNews();
-    await loadPublicNews();
-
-  } catch(error) {
-    showMessage("saveMessage", "Save Error: " + error.message);
-  } finally {
-    saveButton.disabled = false;
-    saveButton.textContent = "Save News";
-  }
+showMessage("saveMessage", editId ? t("updated") : t("saved"));
+resetNewsForm();
+await loadAdminNews();
+await loadPublicNews();
+} catch(error) {
+showMessage("saveMessage", t("saveError") + error.message);
+} finally {
+saveButton.disabled = false;
+saveButton.textContent = t("save");
+}
 });
 
 // LOAD ADMIN NEWS
 async function loadAdminNews() {
-  const container = document.getElementById("adminNewsList");
-  container.textContent = "Loading...";
+const {data,error} = await db.from("news")
+.select("*").order("created_at",{ascending:false});
 
-  const {data, error} = await db.from("news")
-    .select("*")
-    .order("created_at", {ascending:false});
+if (error) {
+document.getElementById("adminNewsList").textContent = error.message;
+return;
+}
+adminCache = data || [];
+renderAdminNews();
+}
 
-  if (error) {
-    container.textContent = "Unable to load news: " + error.message;
-    return;
-  }
+function renderAdminNews() {
+const container = document.getElementById("adminNewsList");
+if (!adminCache.length) {
+container.innerHTML = '<div class="empty">' + escapeHTML(t("empty")) + '</div>';
+return;
+}
 
-  if (!data || data.length === 0) {
-    container.innerHTML = '<div class="empty">இதுவரை செய்திகள் சேர்க்கப்படவில்லை.</div>';
-    return;
-  }
-
-  container.innerHTML = data.map(item => `
-    <div class="admin-item">
-      <h3>${escapeHTML(item.title_ta)}</h3>
-      <p>${escapeHTML(item.title_en)}</p>
-      <p>Category: ${escapeHTML(item.category)}</p>
-      <span class="status ${item.status === "published" ? "published":"draft"}">
-        ${item.status === "published" ? "PUBLISHED":"DRAFT"}
-      </span>
-      <div class="admin-actions">
-        <button onclick="editNews('${item.id}')">Edit</button>
-        <button class="danger" onclick="deleteNews('${item.id}')">Delete</button>
-      </div>
-    </div>
-  `).join("");
+container.innerHTML = adminCache.map(item => `
+<div class="admin-item">
+<h3>${escapeHTML(item.title_ta)}</h3>
+<p>${escapeHTML(item.title_en || "")}</p>
+<p>${escapeHTML(t("adminCategory"))}: ${escapeHTML(categoryName(item.category))}</p>
+<span class="status ${item.status === "published" ? "published":"draft"}">
+${item.status === "published" ? escapeHTML(t("published")) : escapeHTML(t("draftStatus"))}
+</span>
+<div class="admin-actions">
+<button onclick="editNews('${item.id}')">${escapeHTML(t("edit"))}</button>
+<button class="danger" onclick="deleteNews('${item.id}')">${escapeHTML(t("delete"))}</button>
+</div>
+</div>
+`).join("");
 }
 
 // EDIT NEWS
 function editNews(id) {
-  const item = newsCache.find(n => n.id === id) || adminCache.find(n => n.id === id);
-  if (!item) {
-    alert("News not found. Reload the page.");
-    return;
-  }
-
-  document.getElementById("editId").value = item.id;
-  document.getElementById("titleTa").value = item.title_ta || "";
-  document.getElementById("titleEn").value = item.title_en || "";
-  document.getElementById("category").value = item.category || "தமிழ்நாடு";
-  document.getElementById("contentTa").value = item.content_ta || "";
-  document.getElementById("contentEn").value = item.content_en || "";
-  document.getElementById("imageUrl").value = item.image_url || "";
-  document.getElementById("status").value = item.status || "draft";
-
-  document.getElementById("formHeading").textContent = "Edit News | செய்தியை மாற்ற";
-  document.getElementById("saveButton").textContent = "Update News";
-  document.getElementById("newsForm").scrollIntoView({behavior:"smooth"});
+const item = adminCache.find(n => n.id === id);
+if (!item) {
+alert(t("notFound"));
+return;
 }
 
-let adminCache = [];
-
-async function loadAdminNews() {
-  const container = document.getElementById("adminNewsList");
-  container.textContent = "Loading...";
-
-  const {data, error} = await db.from("news")
-    .select("*")
-    .order("created_at", {ascending:false});
-
-  if (error) {
-    container.textContent = "Unable to load news: " + error.message;
-    return;
-  }
-
-  adminCache = data || [];
-
-  if (adminCache.length === 0) {
-    container.innerHTML = '<div class="empty">இதுவரை செய்திகள் சேர்க்கப்படவில்லை.</div>';
-    return;
-  }
-
-  container.innerHTML = adminCache.map(item => `
-    <div class="admin-item">
-      <h3>${escapeHTML(item.title_ta)}</h3>
-      <p>${escapeHTML(item.title_en)}</p>
-      <p>Category: ${escapeHTML(item.category)}</p>
-      <span class="status ${item.status === "published" ? "published":"draft"}">
-        ${item.status === "published" ? "PUBLISHED":"DRAFT"}
-      </span>
-      <div class="admin-actions">
-        <button onclick="editNews('${item.id}')">Edit</button>
-        <button class="danger" onclick="deleteNews('${item.id}')">Delete</button>
-      </div>
-    </div>
-  `).join("");
+document.getElementById("editId").value = item.id;
+document.getElementById("titleTa").value = item.title_ta || "";
+document.getElementById("titleEn").value = item.title_en || "";
+document.getElementById("category").value = item.category || "தமிழ்நாடு";
+document.getElementById("contentTa").value = item.content_ta || "";
+document.getElementById("contentEn").value = item.content_en || "";
+document.getElementById("imageUrl").value = item.image_url || "";
+document.getElementById("status").value = item.status || "draft";
+setLanguage(currentLanguage);
+document.getElementById("newsForm").scrollIntoView({behavior:"smooth"});
 }
 
 // DELETE NEWS
 async function deleteNews(id) {
-  if (!confirm("இந்த செய்தியை நிரந்தரமாக Delete செய்ய வேண்டுமா?")) return;
-
-  const {error} = await db.from("news").delete().eq("id", id);
-
-  if (error) {
-    alert("Delete Error: " + error.message);
-    return;
-  }
-
-  alert("News Deleted Successfully");
-  await loadAdminNews();
-  await loadPublicNews();
+if (!confirm(t("confirmDelete"))) return;
+const {error} = await db.from("news").delete().eq("id",id);
+if (error) {
+alert(t("deleteError") + error.message);
+return;
+}
+alert(t("deleted"));
+await loadAdminNews();
+await loadPublicNews();
 }
 
 // CLEAR FORM
 function resetNewsForm() {
-  document.getElementById("newsForm").reset();
-  document.getElementById("editId").value = "";
-  document.getElementById("formHeading").textContent =
-    "Add New News | புதிய செய்தி சேர்க்க";
-  document.getElementById("saveButton").textContent = "Save News";
+document.getElementById("newsForm").reset();
+document.getElementById("editId").value = "";
+setLanguage(currentLanguage);
 }
 
 // LOAD PUBLIC NEWS
 async function loadPublicNews() {
-  const {data, error} = await db.from("news")
-    .select("*")
-    .eq("status", "published")
-    .order("published_at", {ascending:false});
+const {data,error} = await db.from("news")
+.select("*").eq("status","published")
+.order("published_at",{ascending:false});
 
-  if (error) {
-    document.getElementById("publicNews").innerHTML =
-      '<div class="empty">செய்திகளை ஏற்ற முடியவில்லை. பின்னர் முயற்சிக்கவும்.</div>';
-    console.error(error);
-    return;
-  }
-
-  newsCache = data || [];
-  renderPublicNews(newsCache);
+if (error) {
+document.getElementById("publicNews").innerHTML =
+'<div class="empty">' + escapeHTML(currentLanguage === "ta" ? "செய்திகளை ஏற்ற முடியவில்லை." : "Unable to load news.") + '</div>';
+console.error(error);
+return;
+}
+newsCache = data || [];
+renderPublicNews(newsCache);
 }
 
-// DISPLAY PUBLIC NEWS
+// DISPLAY NEWS IN SELECTED LANGUAGE ONLY
 function renderPublicNews(news) {
-  const container = document.getElementById("publicNews");
+const container = document.getElementById("publicNews");
+if (!news || news.length === 0) {
+container.innerHTML = '<div class="empty">' + escapeHTML(t("empty")) + '</div>';
+return;
+}
 
-  if (!news || news.length === 0) {
-    container.innerHTML =
-      '<div class="empty">செய்திகள் விரைவில் வெளியாகும். / News coming soon.</div>';
-    return;
-  }
+const visibleNews = news.filter(item =>
+currentLanguage === "ta"
+? (item.title_ta || item.content_ta)
+: (item.title_en || item.content_en)
+);
 
-  container.innerHTML = news.map(item => {
-    const title = currentLanguage === "ta"
-      ? (item.title_ta || item.title_en)
-      : (item.title_en || item.title_ta);
+if (!visibleNews.length) {
+container.innerHTML = '<div class="empty">' +
+escapeHTML(currentLanguage === "ta" ? t("noTamil") : t("noEnglish")) +
+'</div>';
+return;
+}
 
-    const content = currentLanguage === "ta"
-      ? (item.content_ta || item.content_en)
-      : (item.content_en || item.content_ta);
+container.innerHTML = visibleNews.map(item => {
+const title = currentLanguage === "ta" ? item.title_ta : item.title_en;
+const content = currentLanguage === "ta" ? item.content_ta : item.content_en;
+const date = item.published_at
+? new Date(item.published_at).toLocaleDateString(currentLanguage === "ta" ? "ta-IN" : "en-IN")
+: "";
 
-    const date = item.published_at
-      ? new Date(item.published_at).toLocaleDateString(
-          currentLanguage === "ta" ? "ta-IN":"en-IN"
-        )
-      : "";
-
-    return `
-      <article class="news-card">
-        ${item.image_url
-          ? `<img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(title)}" loading="lazy">`
-          : ""}
-        <h3>${escapeHTML(title)}</h3>
-        <p><strong>${escapeHTML(item.category)}</strong></p>
-        <p class="news-date">${escapeHTML(date)}</p>
-        <p class="news-content">${escapeHTML(content)}</p>
-      </article>
-    `;
-  }).join("");
+return `
+<article class="news-card">
+${item.image_url ? `<img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(title)}" loading="lazy">` : ""}
+<h3>${escapeHTML(title)}</h3>
+<p><strong>${escapeHTML(categoryName(item.category))}</strong></p>
+<p class="news-date">${escapeHTML(date)}</p>
+<p class="news-content">${escapeHTML(content || "")}</p>
+</article>
+`;
+}).join("");
 }
 
 // AUTH STATE
-db.auth.onAuthStateChange((event, session) => {
-  setTimeout(() => checkAdmin(), 0);
+db.auth.onAuthStateChange(() => {
+setTimeout(() => checkAdmin(),0);
 });
 
-// START
+// START WEBSITE
 (async function startWebsite() {
-  await checkAdmin();
-  await loadPublicNews();
+setLanguage(currentLanguage);
+await checkAdmin();
+await loadPublicNews();
 })();
 </script>
-
 </body>
 </html>
