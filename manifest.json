@@ -10,6 +10,18 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
+  "screenshots": [
+  {
+    "src": "/screenshots/home.png",
+    "type": "image/png",
+    "form_factor": "narrow"
+  },
+  {
+    "src": "/screenshots/article.png",
+    "type": "image/png",
+    "form_factor": "narrow"
+  }
+],
   "theme_color": "#ffffff",
   "icons": [
     {
