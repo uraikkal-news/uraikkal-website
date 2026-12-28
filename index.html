@@ -200,7 +200,47 @@ nav a:hover,nav a.active{
     color:white;
     text-decoration:underline;
 }
+/* ANDROID APP DOWNLOAD */
+.app-download{
+    background:#ffffff;
+    border:2px solid #d69b22;
+    border-radius:12px;
+    padding:25px 15px;
+    margin:25px 0;
+    text-align:center;
+    box-shadow:0 3px 10px #0001;
+}
 
+.app-download h2{
+    margin-top:0;
+    color:#102b46;
+}
+
+.app-download p{
+    line-height:1.7;
+}
+
+.download-app-button{
+    display:inline-block;
+    background:#18783b;
+    color:#ffffff;
+    padding:14px 28px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:bold;
+    margin:12px;
+}
+
+.download-app-button:hover{
+    background:#125d2e;
+}
+
+.download-instructions{
+    font-size:14px;
+    color:#555;
+    margin-top:12px;
+}
 /* MAIN */
 main{
     max-width:1150px;
@@ -564,7 +604,24 @@ textarea{
 <p id="welcomeText">இது வெளிச்சத்தின் வாசல்</p>
 <p id="welcomeSubtext">உண்மையான செய்திகள் • நேர்மையான பார்வை</p>
 </section>
+<section class="app-download" id="appDownload">
+    <h2 id="appDownloadTitle">URAIKKAL Android செயலி</h2>
 
+    <p id="appDownloadText">
+        உங்கள் Android மொபைலில் URAIKKAL செய்திகளை எளிதாகப் படிக்க செயலியைப் பதிவிறக்கம் செய்யுங்கள்.
+    </p>
+
+    <a class="download-app-button"
+       href="/downloads/URAIKKAL.apk"
+       download="URAIKKAL.apk"
+       id="appDownloadButton">
+       ⬇ URAIKKAL செயலியைப் பதிவிறக்கவும்
+    </a>
+
+    <p class="download-instructions" id="appDownloadInstructions">
+        பதிவிறக்கம் செய்த APK கோப்பைத் திறந்து Install செய்யவும். Android அனுமதி கேட்டால், நிறுவ அனுமதிக்கவும்.
+    </p>
+</section>
 <section id="loginPanel" class="panel hidden">
 
 <h2 id="loginHeading">நிர்வாகி உள்நுழைவு</h2>
@@ -758,7 +815,11 @@ adminCategory:"செய்தி வகை",
 saveError:"சேமிப்பதில் பிழை: ",
 deleteError:"நீக்குவதில் பிழை: ",
 loggedAs:"உள்நுழைந்துள்ளவர்: ",
-articleNotFound:"செய்தி கிடைக்கவில்லை."
+    articleNotFound:"செய்தி கிடைக்கவில்லை.",
+appDownloadTitle:"URAIKKAL Android செயலி",
+appDownloadText:"உங்கள் Android மொபைலில் URAIKKAL செய்திகளை எளிதாகப் படிக்க செயலியைப் பதிவிறக்கம் செய்யுங்கள்.",
+appDownloadButton:"⬇ URAIKKAL செயலியைப் பதிவிறக்கவும்",
+appDownloadInstructions:"பதிவிறக்கம் செய்த APK கோப்பைத் திறந்து Install செய்யவும். Android அனுமதி கேட்டால், நிறுவ அனுமதிக்கவும்."
 },
 
 en:{
@@ -813,10 +874,13 @@ adminCategory:"Category",
 saveError:"Save Error: ",
 deleteError:"Delete Error: ",
 loggedAs:"Logged in as: ",
-articleNotFound:"Article not found."
+articleNotFound:"Article not found.",
+appDownloadTitle:"URAIKKAL Android App",
+appDownloadText:"Download the URAIKKAL app to read Tamil and English news easily on your Android phone.",
+appDownloadButton:"⬇ Download URAIKKAL App",
+appDownloadInstructions:"Open the downloaded APK file and tap Install. If Android asks, allow installation from this source."
 }
 };
-
 function t(key){
     return translations[currentLanguage][key] || key;
 }
@@ -855,7 +919,10 @@ function setLanguage(lang){
     document.getElementById("welcomeSubtext").textContent=d.welcomeSub;
     document.getElementById("latest").textContent=d.latest;
     document.getElementById("footerTagline").textContent=d.tagline;
-
+document.getElementById("appDownloadTitle").textContent=d.appDownloadTitle;
+document.getElementById("appDownloadText").textContent=d.appDownloadText;
+document.getElementById("appDownloadButton").textContent=d.appDownloadButton;
+document.getElementById("appDownloadInstructions").textContent=d.appDownloadInstructions;
     document.querySelectorAll("#categoryNav a").forEach(link=>{
         link.textContent=link.dataset[lang];
     });
