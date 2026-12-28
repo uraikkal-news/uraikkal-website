@@ -243,9 +243,14 @@ const ADMIN_EMAIL = "skvfamily.2025@gmail.com";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ==========================================
-// GOOGLE APPS SCRIPT TRANSLATION CONNECTION
-// ==========================================
+
+ // ==========================================
+ // GOOGLE APPS SCRIPT TRANSLATION CONNECTION
+ // ==========================================
+
 const TRANSLATION_URL = "https://script.google.com/macros/s/AKfycbx2DaN1WQT3ZsNJHCiMzdlq7uQzDThv-iT-zJIsWahfmkUGAwzosMlwGzEnLUr9oTjNsg/exec";
+
+const TRANSLATION_CHUNK_SIZE = 2000;
 
 let translationCounter = 0;
 let translationTimers = {};
@@ -254,158 +259,365 @@ let translationPromises = {};
 let titleEnglishManuallyEdited = false;
 let contentEnglishManuallyEdited = false;
 
-// JSONP connection to Google Apps Script
-function translateText(text){
-  return new Promise((resolve,reject)=>{
-    if(!text || !text.trim()){
+
+// ==========================================
+// SPLIT LONG TEXT
+// ==========================================
+
+function splitTextIntoChunks(text, maxLength = TRANSLATION_CHUNK_SIZE) {
+
+  const chunks = [];
+  let remaining = text;
+
+  while (remaining.length > maxLength) {
+
+    const section = remaining.slice(0, maxLength);
+
+    const newlinePosition = section.lastIndexOf("\n");
+    const sentencePosition = section.lastIndexOf(". ");
+    const spacePosition = section.lastIndexOf(" ");
+
+    const bestPosition = Math.max(
+      newlinePosition,
+      sentencePosition,
+      spacePosition
+    );
+
+    const splitAt = bestPosition > maxLength * 0.5
+      ? bestPosition + 1
+      : maxLength;
+
+    chunks.push(remaining.slice(0, splitAt));
+    remaining = remaining.slice(splitAt);
+  }
+
+  if (remaining.length) chunks.push(remaining);
+
+  return chunks;
+}
+
+
+// ==========================================
+// JSONP TRANSLATION
+// ==========================================
+
+function translateText(text) {
+
+  return new Promise((resolve, reject) => {
+
+    if (!text || !text.trim()) {
       resolve("");
       return;
     }
 
-    const callbackName = "uraikkalTranslate_" + Date.now() + "_" + (++translationCounter);
+    const callbackName =
+      "uraikkalTranslate_" + Date.now() + "_" + (++translationCounter);
+
     const script = document.createElement("script");
     let finished = false;
+    let timeout;
 
-    const cleanup = ()=>{
-      if(script.parentNode) script.parentNode.removeChild(script);
-      try{delete window[callbackName];}
-      catch(e){window[callbackName]=undefined;}
+    const cleanup = () => {
+      if (script.parentNode) script.parentNode.removeChild(script);
+
+      try {
+        delete window[callbackName];
+      } catch (e) {
+        window[callbackName] = undefined;
+      }
+
+      clearTimeout(timeout);
     };
 
-    const timeout = setTimeout(()=>{
-      if(finished) return;
+    timeout = setTimeout(() => {
+      if (finished) return;
+
       finished = true;
       cleanup();
+
       reject(new Error("Translation timed out. Please try again."));
-    },30000);
+    }, 45000);
 
-    window[callbackName] = function(response){
-      if(finished) return;
+    window[callbackName] = function(response) {
+
+      if (finished) return;
+
       finished = true;
-      clearTimeout(timeout);
       cleanup();
 
-      if(response && response.success && typeof response.translation==="string"){
+      if (response && response.success &&
+          typeof response.translation === "string") {
+
         resolve(response.translation);
-      }else{
+
+      } else {
+
         reject(new Error(response?.error || "Translation failed."));
       }
     };
 
     const params = new URLSearchParams();
-    params.set("text",text);
-    params.set("callback",callbackName);
+
+    params.set("text", text);
+    params.set("callback", callbackName);
+    params.set("_", String(Date.now()));
 
     script.src = TRANSLATION_URL + "?" + params.toString();
-    script.onerror = ()=>{
-      if(finished) return;
+
+    script.onerror = () => {
+
+      if (finished) return;
+
       finished = true;
-      clearTimeout(timeout);
       cleanup();
+
       reject(new Error("Unable to connect to translation service."));
     };
 
-    document.body.appendChild(script);
+    document.head.appendChild(script);
   });
 }
 
-function setTranslationStatus(field,message,isError=false){
+
+// ==========================================
+// TRANSLATION STATUS
+// ==========================================
+
+function setTranslationStatus(field, message, isError = false) {
+
   const element = document.getElementById(
-    field==="title" ? "titleTranslationStatus" : "contentTranslationStatus"
+    field === "title"
+      ? "titleTranslationStatus"
+      : "contentTranslationStatus"
   );
-  if(!element) return;
+
+  if (!element) return;
+
   element.textContent = message;
   element.style.color = isError ? "#b71c1c" : "#18783b";
 }
 
-async function performTranslation(field,force=false){
-  const tamilElement = document.getElementById(field==="title"?"titleTa":"contentTa");
-  const englishElement = document.getElementById(field==="title"?"titleEn":"contentEn");
+
+// ==========================================
+// TRANSLATE LONG TEXT SEQUENTIALLY
+// ==========================================
+
+async function translateLongText(text, field, version) {
+
+  const chunks = splitTextIntoChunks(text);
+  const translatedChunks = [];
+
+  for (let i = 0; i < chunks.length; i++) {
+
+    if (version !== translationVersions[field]) return null;
+
+    const translated = await translateText(chunks[i]);
+
+    if (version !== translationVersions[field]) return null;
+
+    translatedChunks.push(translated);
+
+    setTranslationStatus(
+      field,
+      currentLanguage === "ta"
+        ? `மொழிபெயர்க்கப்படுகிறது ${i + 1}/${chunks.length}...`
+        : `Translating ${i + 1}/${chunks.length}...`
+    );
+  }
+
+  return translatedChunks.join("\n\n");
+}
+
+
+// ==========================================
+// PERFORM TRANSLATION
+// ==========================================
+
+function performTranslation(field, force = false) {
+
+  const tamilElement = document.getElementById(
+    field === "title" ? "titleTa" : "contentTa"
+  );
+
+  const englishElement = document.getElementById(
+    field === "title" ? "titleEn" : "contentEn"
+  );
 
   const tamilText = tamilElement.value.trim();
 
-  if(!tamilText){
-    if(!englishElement.value.trim()) englishElement.value="";
-    setTranslationStatus(field,"");
-    return;
+  if (!tamilText) {
+    setTranslationStatus(field, "");
+    return Promise.resolve(null);
   }
 
-  if(!force){
-    if(field==="title" && titleEnglishManuallyEdited) return;
-    if(field==="content" && contentEnglishManuallyEdited) return;
+  if (!force) {
+    if (field === "title" && titleEnglishManuallyEdited)
+      return Promise.resolve(null);
+
+    if (field === "content" && contentEnglishManuallyEdited)
+      return Promise.resolve(null);
+  }
+
+  const existing = translationPromises[field];
+
+  if (existing &&
+      existing.text === tamilText &&
+      existing.version === translationVersions[field]) {
+    return existing.promise;
   }
 
   const version = ++translationVersions[field];
-  setTranslationStatus(field,currentLanguage==="ta"?"ஆங்கிலத்தில் மொழிபெயர்க்கப்படுகிறது...":"Translating to English...");
 
-  const promise = translateText(tamilText);
-  translationPromises[field] = promise;
+  setTranslationStatus(
+    field,
+    currentLanguage === "ta"
+      ? "ஆங்கிலத்தில் மொழிபெயர்க்கப்படுகிறது..."
+      : "Translating to English..."
+  );
 
-  try{
-    const translated = await promise;
+  let operation;
 
-    if(version !== translationVersions[field]) return;
+  operation = (async () => {
 
-    // Do not overwrite if the user started editing the English field.
-    if(field==="title" && titleEnglishManuallyEdited && !force) return;
-    if(field==="content" && contentEnglishManuallyEdited && !force) return;
+    try {
 
-    englishElement.value = translated;
-    setTranslationStatus(field,currentLanguage==="ta"?"மொழிபெயர்ப்பு முடிந்தது ✓":"Translation completed ✓");
-  }catch(error){
-    if(version !== translationVersions[field]) return;
-    setTranslationStatus(field,
-      (currentLanguage==="ta"?"மொழிபெயர்ப்பு பிழை: ":"Translation error: ")+error.message,
-      true
-    );
-    throw error;
-  }
+      const translated = await translateLongText(
+        tamilText,
+        field,
+        version
+      );
+
+      if (translated === null ||
+          version !== translationVersions[field]) {
+        return null;
+      }
+
+      if (!force) {
+        if (field === "title" && titleEnglishManuallyEdited)
+          return null;
+
+        if (field === "content" && contentEnglishManuallyEdited)
+          return null;
+      }
+
+      englishElement.value = translated;
+
+      setTranslationStatus(
+        field,
+        currentLanguage === "ta"
+          ? "மொழிபெயர்ப்பு முடிந்தது ✓"
+          : "Translation completed ✓"
+      );
+
+      return translated;
+
+    } catch (error) {
+
+      if (version === translationVersions[field]) {
+
+        setTranslationStatus(
+          field,
+          (currentLanguage === "ta"
+            ? "மொழிபெயர்ப்பு பிழை: "
+            : "Translation error: ") + error.message,
+          true
+        );
+      }
+
+      throw error;
+
+    } finally {
+
+      if (translationPromises[field]?.promise === operation) {
+        delete translationPromises[field];
+      }
+    }
+
+  })();
+
+  translationPromises[field] = {
+    text: tamilText,
+    version: version,
+    promise: operation
+  };
+
+  return operation;
 }
 
-function scheduleTranslation(field){
+
+// ==========================================
+// AUTOMATIC TRANSLATION AFTER 2 SECONDS
+// ==========================================
+
+function scheduleTranslation(field) {
+
   clearTimeout(translationTimers[field]);
 
-  const tamilElement = document.getElementById(field==="title"?"titleTa":"contentTa");
-  if(!tamilElement.value.trim()){
-    setTranslationStatus(field,"");
+  // Invalidate older translation requests.
+  translationVersions[field]++;
+
+  const tamilElement = document.getElementById(
+    field === "title" ? "titleTa" : "contentTa"
+  );
+
+  if (!tamilElement.value.trim()) {
+    setTranslationStatus(field, "");
     return;
   }
 
-  translationTimers[field] = setTimeout(()=>{
-    performTranslation(field).catch(error=>console.error(error));
-  },900);
+  translationTimers[field] = setTimeout(() => {
+
+    performTranslation(field).catch(error => {
+      console.error("Translation error:", error);
+    });
+
+  }, 2000);
 }
 
-document.getElementById("titleTa").addEventListener("input",()=>{
+
+// ==========================================
+// INPUT EVENTS
+// ==========================================
+
+document.getElementById("titleTa").addEventListener("input", () => {
   scheduleTranslation("title");
 });
 
-document.getElementById("contentTa").addEventListener("input",()=>{
+document.getElementById("contentTa").addEventListener("input", () => {
   scheduleTranslation("content");
 });
 
-document.getElementById("titleEn").addEventListener("input",()=>{
+document.getElementById("titleEn").addEventListener("input", () => {
   titleEnglishManuallyEdited = true;
 });
 
-document.getElementById("contentEn").addEventListener("input",()=>{
+document.getElementById("contentEn").addEventListener("input", () => {
   contentEnglishManuallyEdited = true;
 });
 
-// Translate immediately when leaving the Tamil field.
-document.getElementById("titleTa").addEventListener("blur",()=>{
+
+// ==========================================
+// BLUR EVENTS
+// ==========================================
+
+document.getElementById("titleTa").addEventListener("blur", () => {
+
   clearTimeout(translationTimers.title);
-  if(!titleEnglishManuallyEdited){
-    performTranslation("title").catch(error=>console.error(error));
+
+  if (!titleEnglishManuallyEdited) {
+    performTranslation("title").catch(error => console.error(error));
   }
 });
 
-document.getElementById("contentTa").addEventListener("blur",()=>{
+document.getElementById("contentTa").addEventListener("blur", () => {
+
   clearTimeout(translationTimers.content);
-  if(!contentEnglishManuallyEdited){
-    performTranslation("content").catch(error=>console.error(error));
+
+  if (!contentEnglishManuallyEdited) {
+    performTranslation("content").catch(error => console.error(error));
   }
 });
+
 
 // ==========================================
 // WEBSITE VARIABLES
