@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.uraikkal.news",
+      "sha256_cert_fingerprints": [
+        "38:BC:9D:C6:7F:25:F0:34:30:2E:7E:F4:E5:3A:64:A0:50:2C:1C:74:F5:5C:53:11:80:A1:CA:CE:2D:B0:2D:FB"
+      ]
+    }
+  }
+]
