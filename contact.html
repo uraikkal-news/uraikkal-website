@@ -5,243 +5,210 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
+<meta name="description" content="URAIKKAL செய்தி, புகார் மற்றும் பொதுமக்கள் கருத்துகளை அனுப்புங்கள்.">
 <title>Contact Us | URAIKKAL</title>
-<meta name="description" content="URAIKKAL செய்தி இணையதளத்திற்கு செய்திகள், புகார்கள் மற்றும் கருத்துகளை அனுப்புங்கள்.">
 
 <style>
 *{box-sizing:border-box}
-
 body{
-    margin:0;
-    font-family:Arial,"Noto Sans Tamil",sans-serif;
-    background:#f4f6f9;
-    color:#222;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f7fa;
+ color:#222;
 }
-
 header{
-    background:#fff;
-    padding:22px 15px;
-    text-align:center;
-    border-bottom:3px solid #b5121b;
+ background:#102b46;
+ color:white;
+ padding:20px;
 }
-
-header h1{
-    margin:0;
-    color:#b5121b;
-    font-size:30px;
+.header-inner{
+ max-width:850px;
+ margin:auto;
 }
-
-header p{
-    margin:7px 0 0;
-    color:#555;
+.logo{
+ color:white;
+ font-size:30px;
+ font-weight:bold;
+ text-decoration:none;
 }
-
+.tagline{
+ color:#f5d76e;
+ margin:7px 0 0;
+}
 .container{
-    max-width:720px;
-    margin:25px auto;
-    padding:25px;
-    background:#fff;
-    border-radius:12px;
-    box-shadow:0 3px 15px rgba(0,0,0,.08);
+ max-width:700px;
+ margin:35px auto;
+ padding:25px;
+ background:white;
+ border-radius:12px;
+ box-shadow:0 3px 15px #0001;
 }
-
-h2{color:#b5121b;margin-top:0}
-
-.intro{
-    line-height:1.8;
-    color:#555;
-}
-
+h1{color:#102b46}
+.intro{line-height:1.8;color:#555}
 label{
-    display:block;
-    font-weight:bold;
-    margin:17px 0 7px;
+ display:block;
+ font-weight:bold;
+ margin:17px 0 7px;
 }
-
 input,select,textarea{
-    width:100%;
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:7px;
-    font-size:16px;
-    font-family:inherit;
+ width:100%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:7px;
+ font-size:15px;
+ font-family:inherit;
 }
-
-textarea{
-    min-height:140px;
-    resize:vertical;
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+ outline:none;
+ border-color:#b00020;
 }
-
+small{
+ display:block;
+ color:#666;
+ margin-top:7px;
+ line-height:1.5;
+}
 button{
-    width:100%;
-    margin-top:22px;
-    padding:14px;
-    border:0;
-    border-radius:7px;
-    background:#b5121b;
-    color:white;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
+ width:100%;
+ margin-top:22px;
+ padding:15px;
+ background:#b00020;
+ color:white;
+ border:0;
+ border-radius:7px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
 }
-
-button:hover{background:#8f0d15}
-
-.note{
-    background:#fff6e6;
-    padding:12px;
-    border-left:4px solid #e6a000;
-    border-radius:5px;
-    font-size:14px;
-    line-height:1.7;
-    margin-top:18px;
-}
-
-.contact{
-    text-align:center;
-    margin-top:25px;
-    line-height:1.8;
-}
-
-.contact a{color:#b5121b}
-
-.back{
-    display:inline-block;
-    margin-top:20px;
-    color:#b5121b;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-footer{
-    text-align:center;
-    padding:20px;
-    color:#666;
-}
-
+button:disabled{opacity:.6}
 .success{
-    display:none;
-    background:#e7f7ec;
-    color:#176b32;
-    padding:15px;
-    border-radius:7px;
-    margin-bottom:20px;
-    line-height:1.6;
+ display:none;
+ background:#e7f8ec;
+ color:#176b32;
+ padding:15px;
+ border-radius:7px;
+ margin-bottom:20px;
 }
-
+.error{
+ display:none;
+ background:#fdeaea;
+ color:#a00000;
+ padding:15px;
+ border-radius:7px;
+ margin-bottom:20px;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#666;
+ font-size:13px;
+}
+footer a{color:#102b46}
+@media(max-width:600px){
+ .container{margin:15px;padding:18px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>URAIKKAL | உரைக்கல்</h1>
-    <p>நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
+ <div class="header-inner">
+  <a class="logo" href="index.html">URAIKKAL</a>
+  <p class="tagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
+ </div>
 </header>
 
 <div class="container">
 
-<div id="successMessage" class="success">
-    உங்கள் தகவல் வெற்றிகரமாக அனுப்பப்பட்டது. நன்றி!
-    <br>
-    Your message has been submitted successfully.
-</div>
-
-<h2>செய்தி மற்றும் புகார் அனுப்புங்கள்</h2>
+<h1>Contact Us | தொடர்புக்கு</h1>
 
 <p class="intro">
-உங்களிடம் ஏதேனும் செய்தித் தகவல், பொதுப் பிரச்சினை,
-புகார் அல்லது முக்கியமான தகவல் உள்ளதா?
-அதை URAIKKAL செய்தி இணையதளத்திற்குத் தெரிவியுங்கள்.
-உங்கள் தகவல்களை நாங்கள் வரவேற்கிறோம்.
+உங்களிடம் செய்தி, புகார் அல்லது பொதுமக்கள் பிரச்சினைகள்
+ஏதேனும் இருந்தால் எங்களுடன் பகிர்ந்து கொள்ளுங்கள்.
+உங்கள் தகவல்கள் எங்கள் ஆசிரியர் குழுவைச் சென்றடையும்.
 </p>
 
-<form action="https://formsubmit.co/uraikkalnews@gmail.com"
-      method="POST"
-      enctype="multipart/form-data">
-
-    <input type="hidden" name="_subject" value="New News / Complaint - URAIKKAL">
-
-    <input type="hidden" name="_template" value="table">
-
-    <input type="hidden" name="_next" value="https://uraikkal-website.pages.dev/contact.html?sent=1">
-
-    <label>உங்கள் பெயர் | Your Name *</label>
-    <input type="text" name="Name" required
-           placeholder="உங்கள் பெயரை உள்ளிடவும்">
-
-    <label>மின்னஞ்சல் | Email *</label>
-    <input type="email" name="Email" required
-           placeholder="உங்கள் மின்னஞ்சல் முகவரி">
-
-    <label>தொலைபேசி எண் | Phone Number</label>
-    <input type="tel" name="Phone"
-           placeholder="தொலைபேசி எண்">
-
-    <label>தகவல் வகை | Submission Type *</label>
-
-    <select name="Submission Type" required>
-        <option value="">தேர்வு செய்யவும்</option>
-        <option value="News">செய்தி | News</option>
-        <option value="Complaint">புகார் | Complaint</option>
-        <option value="Public Issue">பொதுப் பிரச்சினை | Public Issue</option>
-        <option value="Feedback">கருத்து / ஆலோசனை | Feedback</option>
-        <option value="Others">மற்றவை | Others</option>
-    </select>
-
-    <label>தலைப்பு | Subject *</label>
-    <input type="text" name="Subject" required
-           placeholder="தகவலின் தலைப்பு">
-
-    <label>விவரங்கள் | Message *</label>
-    <textarea name="Message" required
-              placeholder="உங்கள் செய்தி அல்லது புகாரை விரிவாக எழுதுங்கள்..."></textarea>
-
-    <label>புகைப்படம் / ஆவணம் இணைக்கவும் | Attachment</label>
-    <input type="file" name="attachment"
-           accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx">
-
-    <div class="note">
-        குறிப்பு: உண்மையான தகவல்களை மட்டுமே அனுப்பவும்.
-        தனிப்பட்ட அல்லது ரகசியத் தகவல்களைப் பகிர வேண்டாம்.
-        இணைப்புக் கோப்புகளுக்கு FormSubmit அனுமதிக்கும்
-        அளவு மற்றும் கோப்பு வகை வரம்புகள் பொருந்தும்.
-    </div>
-
-    <button type="submit">
-        தகவலை அனுப்புங்கள் | Submit
-    </button>
-
-</form>
-
-<div class="contact">
-    <h3>மின்னஞ்சல் | Email</h3>
-    <a href="mailto:uraikkalnews@gmail.com">
-        uraikkalnews@gmail.com
-    </a>
-
-    <p>
-        உண்மையான செய்திகள், நேர்மையான பார்வை.
-        வாசகர்களின் கருத்துகள், ஆலோசனைகள் மற்றும்
-        செய்தித் தகவல்களை வரவேற்கிறோம்.
-    </p>
+<div class="success" id="successMessage">
+<strong>நன்றி!</strong> உங்கள் தகவல் அனுப்பப்பட்டுள்ளது.
 </div>
 
-<a class="back" href="index.html">
-    ← முகப்புப் பக்கத்திற்குச் செல்ல
-</a>
+<div class="error" id="errorMessage">
+தகவலை அனுப்ப முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.
+</div>
 
+<form
+ action="https://formsubmit.co/uraikkalnews@gmail.com"
+ method="POST"
+ enctype="multipart/form-data">
+
+<input type="hidden" name="_subject"
+ value="New News / Complaint - URAIKKAL">
+
+<input type="hidden" name="_template" value="table">
+
+<input type="hidden" name="_next"
+ value="https://uraikkal-website.pages.dev/contact.html?sent=1">
+
+<input type="text" name="_gotcha"
+ style="display:none" tabindex="-1" autocomplete="off">
+
+<label for="name">உங்கள் பெயர் *</label>
+<input type="text" id="name" name="name"
+ placeholder="உங்கள் பெயர்" required>
+
+<label for="email">மின்னஞ்சல் முகவரி *</label>
+<input type="email" id="email" name="email"
+ placeholder="உங்கள் Email முகவரி" required>
+
+<label for="phone">தொலைபேசி எண்</label>
+<input type="tel" id="phone" name="phone"
+ placeholder="தொலைபேசி எண்">
+
+<label for="type">தகவல் வகை *</label>
+<select id="type" name="submission_type" required>
+ <option value="">தேர்வு செய்யவும்</option>
+ <option value="News">செய்தி (News)</option>
+ <option value="Complaint">புகார் (Complaint)</option>
+ <option value="Public Issue">பொதுமக்கள் பிரச்சினை</option>
+ <option value="Other">மற்றவை (Other)</option>
+</select>
+
+<label for="subject">தலைப்பு *</label>
+<input type="text" id="subject" name="subject"
+ placeholder="தகவலின் தலைப்பு" required>
+
+<label for="message">உங்கள் தகவல் *</label>
+<textarea id="message" name="message"
+ placeholder="முழு விவரங்களையும் எழுதுங்கள்..."
+ required></textarea>
+
+<label for="attachment">புகைப்படம் / ஆவணம்</label>
+<input type="file" id="attachment" name="attachment"
+ accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx">
+
+<small>
+JPG, PNG, WEBP, PDF, DOC, DOCX கோப்புகளை இணைக்கலாம்.
+FormSubmit அனுமதிக்கும் கோப்பு அளவு வரம்புக்குள் இருக்க வேண்டும்.
+</small>
+
+<button type="submit">தகவலை அனுப்பவும் (Send)</button>
+
+</form>
 </div>
 
 <footer>
-    © 2026 URAIKKAL. All Rights Reserved.
+© 2026 URAIKKAL. All Rights Reserved.
+<br><br>
+<a href="index.html">முகப்புப் பக்கம் / Home</a>
 </footer>
 
 <script>
-const params = new URLSearchParams(window.location.search);
+const params=new URLSearchParams(window.location.search);
 
 if(params.get("sent")==="1"){
-    document.getElementById("successMessage").style.display="block";
+ document.getElementById("successMessage").style.display="block";
 }
 </script>
 
