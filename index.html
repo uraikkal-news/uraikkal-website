@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="ta">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 <title>URAIKKAL | உரைக்கல் - நிமிர்ந்துநில்</title>
 <meta name="description" content="URAIKKAL - தமிழ் மற்றும் ஆங்கில செய்தி இணையதளம்">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#222}
@@ -30,14 +33,16 @@ main{max-width:1150px;margin:auto;padding:20px}
 h2{color:#102b46;margin-top:30px}
 .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .news-card{background:white;padding:20px;border-radius:8px;box-shadow:0 2px 8px #0001;border-top:4px solid #d69b22}
-.news-card h3{color:#102b46;margin-top:0}
+.news-card h3{color:#102b46;margin-top:12px}
 .news-card img{width:100%;max-height:220px;object-fit:cover;border-radius:6px;display:block}
-.news-image-button{display:block;width:100%;padding:0;margin:0 0 12px;background:transparent;border:0;border-radius:6px;cursor:pointer}
-.news-image-button:hover{background:transparent;opacity:.92}
-.news-image-button:focus-visible{outline:3px solid #d69b22;outline-offset:3px}
+.news-card-image,.news-card-title{cursor:pointer}
+.news-card-image{display:block}
+.news-card-title{color:#102b46;text-decoration:none}
+.news-card-title:hover{text-decoration:underline}
 .news-date{font-size:12px;color:#777}
 .news-content{line-height:1.7;white-space:pre-wrap}
 footer{background:#102b46;color:white;text-align:center;padding:25px 12px;margin-top:35px;line-height:1.8}
+footer a{color:#f5d76e;text-decoration:none}
 .panel{background:white;padding:22px;border-radius:8px;margin:20px 0;box-shadow:0 2px 8px #0001}
 .panel h2{margin-top:0}
 .form-group{margin:14px 0}
@@ -62,17 +67,26 @@ textarea{min-height:110px;resize:vertical}
 .article-content{font-size:18px;line-height:2;white-space:pre-wrap}
 .article-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
 .article-actions a,.article-back{display:inline-block;padding:10px 18px;border-radius:6px;text-decoration:none;cursor:pointer}
-.article-actions a{background:#102b46;color:white}
-.article-back{background:#102b46;color:white}
+.article-actions a,.article-back{background:#102b46;color:white}
+.translation-status{font-size:13px;margin-top:6px;color:#18783b;min-height:18px}
+.translation-help{font-size:12px;color:#666;margin-top:4px}
 @media(max-width:600px){
-.site-logo{width:220px;height:150px}.brand{font-size:23px}.tagline{font-size:15px}
-.editor-photo{width:100px;height:100px}.editor-name{font-size:13px}
-.top{justify-content:center;text-align:center}nav{gap:12px}nav a{font-size:13px}
-main{padding:12px}.article-view{padding:15px}.article-view h1{font-size:23px}
+.site-logo{width:220px;height:150px}
+.brand{font-size:23px}
+.tagline{font-size:15px}
+.editor-photo{width:100px;height:100px}
+.editor-name{font-size:13px}
+.top{justify-content:center;text-align:center}
+nav{gap:12px}
+nav a{font-size:13px}
+main{padding:12px}
+.article-view{padding:15px}
+.article-view h1{font-size:23px}
 .article-content{font-size:16px}
 }
 </style>
 </head>
+
 <body>
 <header>
 <img class="site-logo" src="ChatGPT%20Image%20Dec%2027%2C%202026%2C%2008_37_42%20PM.webp" alt="URAIKKAL Logo">
@@ -105,6 +119,7 @@ main{padding:12px}.article-view{padding:15px}.article-view h1{font-size:23px}
 
 <main>
 <div class="breaking" id="breaking">முக்கிய செய்திகள்</div>
+
 <section class="welcome">
 <h1 id="welcomeTitle">உரைக்கல் — நிமிர்ந்துநில்</h1>
 <p id="welcomeText">இது வெளிச்சத்தின் வாசல்</p>
@@ -131,57 +146,270 @@ main{padding:12px}.article-view{padding:15px}.article-view h1{font-size:23px}
 <p id="adminEmailDisplay"></p>
 <button class="danger" onclick="logout()" id="logoutButton">வெளியேறு</button>
 </div>
+
 <div class="panel">
 <h2 id="formHeading">புதிய செய்தி சேர்க்க</h2>
+
 <form id="newsForm">
 <input type="hidden" id="editId">
-<div class="form-group"><label id="titleTaLabel" for="titleTa">செய்தி தலைப்பு - தமிழ் *</label><input type="text" id="titleTa" required placeholder="தமிழில் செய்தி தலைப்பு"></div>
-<div class="form-group"><label id="titleEnLabel" for="titleEn">செய்தி தலைப்பு - ஆங்கிலம்</label><input type="text" id="titleEn" placeholder="English news title"></div>
+
+<div class="form-group">
+<label id="titleTaLabel" for="titleTa">செய்தி தலைப்பு - தமிழ் *</label>
+<input type="text" id="titleTa" required placeholder="தமிழில் செய்தி தலைப்பு">
+<div id="titleTranslationStatus" class="translation-status"></div>
+</div>
+
+<div class="form-group">
+<label id="titleEnLabel" for="titleEn">செய்தி தலைப்பு - ஆங்கிலம்</label>
+<input type="text" id="titleEn" placeholder="English news title">
+<div class="translation-help">English translation is automatic. You can also edit it manually.</div>
+</div>
+
 <div class="form-group">
 <label id="categoryLabel" for="category">செய்தி வகை *</label>
 <select id="category" required>
-<option value="தமிழ்நாடு">தமிழ்நாடு</option><option value="இந்தியா">இந்தியா</option><option value="உலகம்">உலகம்</option><option value="அரசியல்">அரசியல்</option><option value="சினிமா">சினிமா</option><option value="விளையாட்டு">விளையாட்டு</option><option value="வணிகம்">வணிகம்</option>
+<option value="தமிழ்நாடு">தமிழ்நாடு</option>
+<option value="இந்தியா">இந்தியா</option>
+<option value="உலகம்">உலகம்</option>
+<option value="அரசியல்">அரசியல்</option>
+<option value="சினிமா">சினிமா</option>
+<option value="விளையாட்டு">விளையாட்டு</option>
+<option value="வணிகம்">வணிகம்</option>
 </select>
 </div>
-<div class="form-group"><label id="contentTaLabel" for="contentTa">செய்தி விவரம் - தமிழ் *</label><textarea id="contentTa" required placeholder="செய்தியின் முழு விவரங்களை இங்கே எழுதவும்"></textarea></div>
-<div class="form-group"><label id="contentEnLabel" for="contentEn">செய்தி விவரம் - ஆங்கிலம்</label><textarea id="contentEn" placeholder="Enter English news content"></textarea></div>
-<div class="form-group"><label id="imageLabel" for="imageUrl">படத்தின் URL (விருப்பம்)</label><input type="url" id="imageUrl" placeholder="https://example.com/image.jpg"></div>
+
+<div class="form-group">
+<label id="contentTaLabel" for="contentTa">செய்தி விவரம் - தமிழ் *</label>
+<textarea id="contentTa" required placeholder="செய்தியின் முழு விவரங்களை இங்கே எழுதவும்"></textarea>
+<div id="contentTranslationStatus" class="translation-status"></div>
+</div>
+
+<div class="form-group">
+<label id="contentEnLabel" for="contentEn">செய்தி விவரம் - ஆங்கிலம்</label>
+<textarea id="contentEn" placeholder="Enter English news content"></textarea>
+<div class="translation-help">English translation is automatic. You can also edit it manually.</div>
+</div>
+
+<div class="form-group">
+<label id="imageLabel" for="imageUrl">படத்தின் URL (விருப்பம்)</label>
+<input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
+</div>
+
 <div class="form-group">
 <label id="statusLabel" for="status">வெளியீட்டு நிலை</label>
-<select id="status"><option value="draft" id="draftOption">வரைவாக சேமிக்க</option><option value="published" id="publishOption">இப்போது வெளியிடு</option></select>
+<select id="status">
+<option value="draft" id="draftOption">வரைவாக சேமிக்க</option>
+<option value="published" id="publishOption">இப்போது வெளியிடு</option>
+</select>
 </div>
+
 <button type="submit" class="success" id="saveButton">செய்தியை சேமிக்க</button>
 <button type="button" onclick="resetNewsForm()" id="clearButton">படிவத்தை அழிக்க</button>
 </form>
+
 <div id="saveMessage" class="message hidden"></div>
 </div>
-<div class="panel"><h2 id="manageHeading">செய்திகளை நிர்வகிக்க</h2><div id="adminNewsList">ஏற்றப்படுகிறது...</div></div>
+
+<div class="panel">
+<h2 id="manageHeading">செய்திகளை நிர்வகிக்க</h2>
+<div id="adminNewsList">ஏற்றப்படுகிறது...</div>
+</div>
 </section>
 
 <h2 id="latest">சமீபத்திய செய்திகள்</h2>
 <div id="articleView" class="article-view"></div>
-<div id="publicNews" class="news-grid"><div class="empty" id="loadingMessage">செய்திகள் ஏற்றப்படுகின்றன...</div></div>
+<div id="publicNews" class="news-grid">
+<div class="empty" id="loadingMessage">செய்திகள் ஏற்றப்படுகின்றன...</div>
+</div>
 </main>
 
 <footer>
 <p><strong>URAIKKAL | உரைக்கல்</strong></p>
 <p id="footerTagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
-<p>
-<a href="contact.html" style="color:#f5d76e;text-decoration:none;">
-Contact Us | தொடர்புக்கு
-</a>
-</p>
+<p><a href="contact.html">Contact Us | தொடர்புக்கு</a></p>
 <p>© 2026 URAIKKAL. All Rights Reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+// ==========================================
 // SUPABASE CONNECTION
+// ==========================================
 const SUPABASE_URL = "https://jyyfntdpvevcsaieirof.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-Au5DLSF-zvB6Fk-nojGqA_IK9TC0Qt";
 const ADMIN_EMAIL = "skvfamily.2025@gmail.com";
+
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+// ==========================================
+// GOOGLE APPS SCRIPT TRANSLATION CONNECTION
+// ==========================================
+const TRANSLATION_URL = "https://script.google.com/macros/s/AKfycbx2DaN1WQT3ZsNJHCiMzdlq7uQzDThv-iT-zJIsWahfmkAwzosMlwGzEnLUr9oTjNsg/exec";
+
+let translationCounter = 0;
+let translationTimers = {};
+let translationVersions = {title:0,content:0};
+let translationPromises = {};
+let titleEnglishManuallyEdited = false;
+let contentEnglishManuallyEdited = false;
+
+// JSONP connection to Google Apps Script
+function translateText(text){
+  return new Promise((resolve,reject)=>{
+    if(!text || !text.trim()){
+      resolve("");
+      return;
+    }
+
+    const callbackName = "uraikkalTranslate_" + Date.now() + "_" + (++translationCounter);
+    const script = document.createElement("script");
+    let finished = false;
+
+    const cleanup = ()=>{
+      if(script.parentNode) script.parentNode.removeChild(script);
+      try{delete window[callbackName];}
+      catch(e){window[callbackName]=undefined;}
+    };
+
+    const timeout = setTimeout(()=>{
+      if(finished) return;
+      finished = true;
+      cleanup();
+      reject(new Error("Translation timed out. Please try again."));
+    },30000);
+
+    window[callbackName] = function(response){
+      if(finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      cleanup();
+
+      if(response && response.success && typeof response.translation==="string"){
+        resolve(response.translation);
+      }else{
+        reject(new Error(response?.error || "Translation failed."));
+      }
+    };
+
+    const params = new URLSearchParams();
+    params.set("text",text);
+    params.set("callback",callbackName);
+
+    script.src = TRANSLATION_URL + "?" + params.toString();
+    script.onerror = ()=>{
+      if(finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      cleanup();
+      reject(new Error("Unable to connect to translation service."));
+    };
+
+    document.body.appendChild(script);
+  });
+}
+
+function setTranslationStatus(field,message,isError=false){
+  const element = document.getElementById(
+    field==="title" ? "titleTranslationStatus" : "contentTranslationStatus"
+  );
+  if(!element) return;
+  element.textContent = message;
+  element.style.color = isError ? "#b71c1c" : "#18783b";
+}
+
+async function performTranslation(field,force=false){
+  const tamilElement = document.getElementById(field==="title"?"titleTa":"contentTa");
+  const englishElement = document.getElementById(field==="title"?"titleEn":"contentEn");
+
+  const tamilText = tamilElement.value.trim();
+
+  if(!tamilText){
+    if(!englishElement.value.trim()) englishElement.value="";
+    setTranslationStatus(field,"");
+    return;
+  }
+
+  if(!force){
+    if(field==="title" && titleEnglishManuallyEdited) return;
+    if(field==="content" && contentEnglishManuallyEdited) return;
+  }
+
+  const version = ++translationVersions[field];
+  setTranslationStatus(field,currentLanguage==="ta"?"ஆங்கிலத்தில் மொழிபெயர்க்கப்படுகிறது...":"Translating to English...");
+
+  const promise = translateText(tamilText);
+  translationPromises[field] = promise;
+
+  try{
+    const translated = await promise;
+
+    if(version !== translationVersions[field]) return;
+
+    // Do not overwrite if the user started editing the English field.
+    if(field==="title" && titleEnglishManuallyEdited && !force) return;
+    if(field==="content" && contentEnglishManuallyEdited && !force) return;
+
+    englishElement.value = translated;
+    setTranslationStatus(field,currentLanguage==="ta"?"மொழிபெயர்ப்பு முடிந்தது ✓":"Translation completed ✓");
+  }catch(error){
+    if(version !== translationVersions[field]) return;
+    setTranslationStatus(field,
+      (currentLanguage==="ta"?"மொழிபெயர்ப்பு பிழை: ":"Translation error: ")+error.message,
+      true
+    );
+    throw error;
+  }
+}
+
+function scheduleTranslation(field){
+  clearTimeout(translationTimers[field]);
+
+  const tamilElement = document.getElementById(field==="title"?"titleTa":"contentTa");
+  if(!tamilElement.value.trim()){
+    setTranslationStatus(field,"");
+    return;
+  }
+
+  translationTimers[field] = setTimeout(()=>{
+    performTranslation(field).catch(error=>console.error(error));
+  },900);
+}
+
+document.getElementById("titleTa").addEventListener("input",()=>{
+  scheduleTranslation("title");
+});
+
+document.getElementById("contentTa").addEventListener("input",()=>{
+  scheduleTranslation("content");
+});
+
+document.getElementById("titleEn").addEventListener("input",()=>{
+  titleEnglishManuallyEdited = true;
+});
+
+document.getElementById("contentEn").addEventListener("input",()=>{
+  contentEnglishManuallyEdited = true;
+});
+
+// Translate immediately when leaving the Tamil field.
+document.getElementById("titleTa").addEventListener("blur",()=>{
+  clearTimeout(translationTimers.title);
+  if(!titleEnglishManuallyEdited){
+    performTranslation("title").catch(error=>console.error(error));
+  }
+});
+
+document.getElementById("contentTa").addEventListener("blur",()=>{
+  clearTimeout(translationTimers.content);
+  if(!contentEnglishManuallyEdited){
+    performTranslation("content").catch(error=>console.error(error));
+  }
+});
+
+// ==========================================
+// WEBSITE VARIABLES
+// ==========================================
 let currentLanguage = localStorage.getItem("uraikkal-language") || "ta";
 let newsCache = [];
 let adminCache = [];
@@ -190,38 +418,118 @@ let currentCategory = "";
 
 const translations = {
 ta:{
-tagline:"நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்",editor:"ஆசிரியர்: வினோத் ராமகிருஷ்ணன்",top:"தமிழ் செய்திகளின் புதிய வாசல்",breaking:"முக்கிய செய்திகள்",
-welcomeTitle:"உரைக்கல் — நிமிர்ந்துநில்",welcomeText:"இது வெளிச்சத்தின் வாசல்",welcomeSub:"உண்மையான செய்திகள் • நேர்மையான பார்வை",latest:"சமீபத்திய செய்திகள்",
-loginHeading:"நிர்வாகி உள்நுழைவு",loginDescription:"URAIKKAL நிர்வாகி மட்டுமே உள்நுழைய முடியும்.",loginEmail:"நிர்வாகி மின்னஞ்சல்",sendLogin:"Login Link அனுப்பவும்",close:"மூடு",
-dashboard:"URAIKKAL நிர்வாகப் பலகை",logout:"வெளியேறு",formHeading:"புதிய செய்தி சேர்க்க",titleTa:"செய்தி தலைப்பு - தமிழ் *",titleEn:"செய்தி தலைப்பு - ஆங்கிலம்",
-category:"செய்தி வகை *",contentTa:"செய்தி விவரம் - தமிழ் *",contentEn:"செய்தி விவரம் - ஆங்கிலம்",image:"படத்தின் URL (விருப்பம்)",status:"வெளியீட்டு நிலை",
-draft:"வரைவாக சேமிக்க",publish:"இப்போது வெளியிடு",save:"செய்தியை சேமிக்க",update:"செய்தியை புதுப்பிக்க",clear:"படிவத்தை அழிக்க",manage:"செய்திகளை நிர்வகிக்க",
-loading:"செய்திகள் ஏற்றப்படுகின்றன...",empty:"செய்திகள் விரைவில் வெளியாகும்.",noEnglish:"இந்த செய்தியின் ஆங்கிலப் பதிப்பு இன்னும் கிடைக்கவில்லை.",noTamil:"இந்த செய்தியின் தமிழ் பதிப்பு இன்னும் கிடைக்கவில்லை.",
-noCategory:"இந்தப் பிரிவில் செய்திகள் இல்லை.",published:"வெளியிடப்பட்டது",draftStatus:"வரைவு",edit:"திருத்து",delete:"நீக்கு",
+tagline:"நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்",
+editor:"ஆசிரியர்: வினோத் ராமகிருஷ்ணன்",
+top:"தமிழ் செய்திகளின் புதிய வாசல்",
+breaking:"முக்கிய செய்திகள்",
+welcomeTitle:"உரைக்கல் — நிமிர்ந்துநில்",
+welcomeText:"இது வெளிச்சத்தின் வாசல்",
+welcomeSub:"உண்மையான செய்திகள் • நேர்மையான பார்வை",
+latest:"சமீபத்திய செய்திகள்",
+loginHeading:"நிர்வாகி உள்நுழைவு",
+loginDescription:"URAIKKAL நிர்வாகி மட்டுமே உள்நுழைய முடியும்.",
+loginEmail:"நிர்வாகி மின்னஞ்சல்",
+sendLogin:"Login Link அனுப்பவும்",
+close:"மூடு",
+dashboard:"URAIKKAL நிர்வாகப் பலகை",
+logout:"வெளியேறு",
+formHeading:"புதிய செய்தி சேர்க்க",
+titleTa:"செய்தி தலைப்பு - தமிழ் *",
+titleEn:"செய்தி தலைப்பு - ஆங்கிலம்",
+category:"செய்தி வகை *",
+contentTa:"செய்தி விவரம் - தமிழ் *",
+contentEn:"செய்தி விவரம் - ஆங்கிலம்",
+image:"படத்தின் URL (விருப்பம்)",
+status:"வெளியீட்டு நிலை",
+draft:"வரைவாக சேமிக்க",
+publish:"இப்போது வெளியிடு",
+save:"செய்தியை சேமிக்க",
+update:"செய்தியை புதுப்பிக்க",
+clear:"படிவத்தை அழிக்க",
+manage:"செய்திகளை நிர்வகிக்க",
+loading:"செய்திகள் ஏற்றப்படுகின்றன...",
+empty:"செய்திகள் விரைவில் வெளியாகும்.",
+noEnglish:"இந்த செய்தியின் ஆங்கிலப் பதிப்பு இன்னும் கிடைக்கவில்லை.",
+noTamil:"இந்த செய்தியின் தமிழ் பதிப்பு இன்னும் கிடைக்கவில்லை.",
+noCategory:"இந்தப் பிரிவில் செய்திகள் இல்லை.",
+published:"வெளியிடப்பட்டது",
+draftStatus:"வரைவு",
+edit:"திருத்து",
+delete:"நீக்கு",
 categoryNames:["தமிழ்நாடு","இந்தியா","உலகம்","அரசியல்","சினிமா","விளையாட்டு","வணிகம்"],
-loginDenied:"இந்த மின்னஞ்சலுக்கு நிர்வாகி அனுமதி இல்லை.",loginSent:"உள்நுழைவு இணைப்பு உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டுள்ளது.",saving:"சேமிக்கப்படுகிறது...",
-saved:"செய்தி வெற்றிகரமாக சேமிக்கப்பட்டது!",updated:"செய்தி வெற்றிகரமாக மாற்றப்பட்டது!",confirmDelete:"இந்த செய்தியை நிரந்தரமாக நீக்க வேண்டுமா?",
-deleted:"செய்தி வெற்றிகரமாக நீக்கப்பட்டது.",notFound:"செய்தி கிடைக்கவில்லை. பக்கத்தை மீண்டும் ஏற்றவும்.",adminCategory:"செய்தி வகை",
-saveError:"சேமிப்பதில் பிழை: ",deleteError:"நீக்குவதில் பிழை: ",loggedAs:"உள்நுழைந்துள்ளவர்: ",articleNotFound:"செய்தி கிடைக்கவில்லை."
+loginDenied:"இந்த மின்னஞ்சலுக்கு நிர்வாகி அனுமதி இல்லை.",
+loginSent:"உள்நுழைவு இணைப்பு உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டுள்ளது.",
+saving:"சேமிக்கப்படுகிறது...",
+saved:"செய்தி வெற்றிகரமாக சேமிக்கப்பட்டது!",
+updated:"செய்தி வெற்றிகரமாக மாற்றப்பட்டது!",
+confirmDelete:"இந்த செய்தியை நிரந்தரமாக நீக்க வேண்டுமா?",
+deleted:"செய்தி வெற்றிகரமாக நீக்கப்பட்டது.",
+notFound:"செய்தி கிடைக்கவில்லை. பக்கத்தை மீண்டும் ஏற்றவும்.",
+adminCategory:"செய்தி வகை",
+saveError:"சேமிப்பதில் பிழை: ",
+deleteError:"நீக்குவதில் பிழை: ",
+loggedAs:"உள்நுழைந்துள்ளவர்: ",
+articleNotFound:"செய்தி கிடைக்கவில்லை."
 },
 en:{
-tagline:"Stand Tall — The Gateway to Light",editor:"Editor: Vinoth Ramakrishnan",top:"A new gateway to news",breaking:"BREAKING NEWS",
-welcomeTitle:"URAIKKAL — Stand Tall",welcomeText:"The Gateway to Light",welcomeSub:"True News • Honest Perspective",latest:"Latest News",
-loginHeading:"Administrator Login",loginDescription:"Only the URAIKKAL administrator can sign in.",loginEmail:"Administrator Email",sendLogin:"Send Login Link",close:"Close",
-dashboard:"URAIKKAL Admin Dashboard",logout:"Logout",formHeading:"Add New News",titleTa:"News Title - Tamil *",titleEn:"News Title - English",
-category:"News Category *",contentTa:"News Content - Tamil *",contentEn:"News Content - English",image:"Image URL (Optional)",status:"Publishing Status",
-draft:"Save as Draft",publish:"Publish Now",save:"Save News",update:"Update News",clear:"Clear Form",manage:"Manage News",
-loading:"Loading news...",empty:"News will be published soon.",noEnglish:"The English version of this story is not available yet.",noTamil:"The Tamil version of this story is not available yet.",
-noCategory:"No stories in this category.",published:"PUBLISHED",draftStatus:"DRAFT",edit:"Edit",delete:"Delete",
+tagline:"Stand Tall — The Gateway to Light",
+editor:"Editor: Vinoth Ramakrishnan",
+top:"A new gateway to news",
+breaking:"BREAKING NEWS",
+welcomeTitle:"URAIKKAL — Stand Tall",
+welcomeText:"The Gateway to Light",
+welcomeSub:"True News • Honest Perspective",
+latest:"Latest News",
+loginHeading:"Administrator Login",
+loginDescription:"Only the URAIKKAL administrator can sign in.",
+loginEmail:"Administrator Email",
+sendLogin:"Send Login Link",
+close:"Close",
+dashboard:"URAIKKAL Admin Dashboard",
+logout:"Logout",
+formHeading:"Add New News",
+titleTa:"News Title - Tamil *",
+titleEn:"News Title - English",
+category:"News Category *",
+contentTa:"News Content - Tamil *",
+contentEn:"News Content - English",
+image:"Image URL (Optional)",
+status:"Publishing Status",
+draft:"Save as Draft",
+publish:"Publish Now",
+save:"Save News",
+update:"Update News",
+clear:"Clear Form",
+manage:"Manage News",
+loading:"Loading news...",
+empty:"News will be published soon.",
+noEnglish:"The English version of this story is not available yet.",
+noTamil:"The Tamil version of this story is not available yet.",
+noCategory:"No stories in this category.",
+published:"PUBLISHED",
+draftStatus:"DRAFT",
+edit:"Edit",
+delete:"Delete",
 categoryNames:["Tamil Nadu","India","World","Politics","Cinema","Sports","Business"],
-loginDenied:"This email is not authorised as an administrator.",loginSent:"The login link has been sent to your email.",saving:"Saving...",
-saved:"News saved successfully!",updated:"News updated successfully!",confirmDelete:"Are you sure you want to permanently delete this news?",
-deleted:"News deleted successfully.",notFound:"News not found. Please reload the page.",adminCategory:"Category",
-saveError:"Save Error: ",deleteError:"Delete Error: ",loggedAs:"Logged in as: ",articleNotFound:"Article not found."
+loginDenied:"This email is not authorised as an administrator.",
+loginSent:"The login link has been sent to your email.",
+saving:"Saving...",
+saved:"News saved successfully!",
+updated:"News updated successfully!",
+confirmDelete:"Are you sure you want to permanently delete this news?",
+deleted:"News deleted successfully.",
+notFound:"News not found. Please reload the page.",
+adminCategory:"Category",
+saveError:"Save Error: ",
+deleteError:"Delete Error: ",
+loggedAs:"Logged in as: ",
+articleNotFound:"Article not found."
 }
 };
 
-function t(key){return translations[currentLanguage][key] || key;}
+function t(key){
+  return translations[currentLanguage][key] || key;
+}
 
 function categoryName(category){
   const categories=["தமிழ்நாடு","இந்தியா","உலகம்","அரசியல்","சினிமா","விளையாட்டு","வணிகம்"];
@@ -230,14 +538,21 @@ function categoryName(category){
 }
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
 }
 
+// ==========================================
+// LANGUAGE SWITCHING
+// ==========================================
 function setLanguage(lang){
   if(!translations[lang]) return;
+
   currentLanguage=lang;
   localStorage.setItem("uraikkal-language",lang);
   document.documentElement.lang=lang;
+
   const d=translations[lang];
 
   document.getElementById("tagline").textContent=d.tagline;
@@ -261,7 +576,12 @@ function setLanguage(lang){
   document.getElementById("closeLoginButton").textContent=d.close;
   document.getElementById("dashboardHeading").textContent=d.dashboard;
   document.getElementById("logoutButton").textContent=d.logout;
-  document.getElementById("formHeading").textContent=document.getElementById("editId").value ? (lang==="ta"?"செய்தியை மாற்ற":"Edit News") : d.formHeading;
+
+  document.getElementById("formHeading").textContent=
+    document.getElementById("editId").value
+    ? (lang==="ta"?"செய்தியை மாற்ற":"Edit News")
+    : d.formHeading;
+
   document.getElementById("titleTaLabel").textContent=d.titleTa;
   document.getElementById("titleEnLabel").textContent=d.titleEn;
   document.getElementById("categoryLabel").textContent=d.category;
@@ -271,55 +591,100 @@ function setLanguage(lang){
   document.getElementById("statusLabel").textContent=d.status;
   document.getElementById("draftOption").textContent=d.draft;
   document.getElementById("publishOption").textContent=d.publish;
-  document.getElementById("saveButton").textContent=document.getElementById("editId").value?d.update:d.save;
+
+  document.getElementById("saveButton").textContent=
+    document.getElementById("editId").value ? d.update : d.save;
+
   document.getElementById("clearButton").textContent=d.clear;
   document.getElementById("manageHeading").textContent=d.manage;
+
   document.getElementById("taButton").classList.toggle("active",lang==="ta");
   document.getElementById("enButton").classList.toggle("active",lang==="en");
 
   if(currentArticleId) renderArticle();
   else renderPublicNews(newsCache);
+
   if(adminCache.length) renderAdminNews();
 }
 
+// ==========================================
+// COMMON MESSAGE FUNCTIONS
+// ==========================================
 function showLogin(){
   document.getElementById("loginPanel").classList.remove("hidden");
   document.getElementById("loginPanel").scrollIntoView({behavior:"smooth"});
 }
-function hideLogin(){document.getElementById("loginPanel").classList.add("hidden");}
-function showMessage(id,message){
-  const el=document.getElementById(id);el.textContent=message;el.classList.remove("hidden");
-}
-function hideMessage(id){document.getElementById(id).classList.add("hidden");}
 
+function hideLogin(){
+  document.getElementById("loginPanel").classList.add("hidden");
+}
+
+function showMessage(id,message){
+  const el=document.getElementById(id);
+  el.textContent=message;
+  el.classList.remove("hidden");
+}
+
+function hideMessage(id){
+  document.getElementById(id).classList.add("hidden");
+}
+
+// ==========================================
 // ADMIN LOGIN
+// ==========================================
 document.getElementById("loginForm").addEventListener("submit",async function(e){
   e.preventDefault();
+
   const email=document.getElementById("loginEmail").value.trim().toLowerCase();
   const button=document.getElementById("loginButton");
-  if(email!==ADMIN_EMAIL){showMessage("loginMessage",t("loginDenied"));return;}
-  button.disabled=true;button.textContent=t("saving");
+
+  if(email!==ADMIN_EMAIL){
+    showMessage("loginMessage",t("loginDenied"));
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent=t("saving");
+
   try{
     const redirectURL=new URL(window.location.href);
     redirectURL.searchParams.set("admin","1");
     redirectURL.searchParams.delete("article");
     redirectURL.hash="";
-    const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:redirectURL.toString(),shouldCreateUser:false}});
+
+    const {error}=await db.auth.signInWithOtp({
+      email,
+      options:{
+        emailRedirectTo:redirectURL.toString(),
+        shouldCreateUser:false
+      }
+    });
+
     if(error) throw error;
     showMessage("loginMessage",t("loginSent"));
+
   }catch(error){
-    showMessage("loginMessage",(currentLanguage==="ta"?"உள்நுழைவு பிழை: ":"Login Error: ")+error.message);
+    showMessage("loginMessage",
+      (currentLanguage==="ta"?"உள்நுழைவு பிழை: ":"Login Error: ")+error.message
+    );
   }finally{
-    button.disabled=false;button.textContent=t("sendLogin");
+    button.disabled=false;
+    button.textContent=t("sendLogin");
   }
 });
 
 async function checkAdmin(){
   const {data,error}=await db.auth.getSession();
-  if(error){console.error(error);return;}
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
   const session=data.session;
   const isAdmin=session && session.user.email?.toLowerCase()===ADMIN_EMAIL;
   const adminRoute=new URLSearchParams(window.location.search).get("admin")==="1";
+
   if(isAdmin){
     document.getElementById("loginPanel").classList.add("hidden");
     document.getElementById("adminPanel").classList.remove("hidden");
@@ -336,41 +701,83 @@ async function logout(){
   await db.auth.signOut();
   document.getElementById("adminPanel").classList.add("hidden");
   document.getElementById("loginPanel").classList.remove("hidden");
+
   alert(currentLanguage==="ta"?"நிர்வாகி வெளியேறிவிட்டார்.":"Admin logged out.");
 }
 
+// ==========================================
 // SAVE NEWS
+// ==========================================
 document.getElementById("newsForm").addEventListener("submit",async function(e){
   e.preventDefault();
+
   const saveButton=document.getElementById("saveButton");
   const editId=document.getElementById("editId").value;
   const status=document.getElementById("status").value;
-  const oldItem=adminCache.find(item=>String(item.id)===editId);
-  const record={
-    title_ta:document.getElementById("titleTa").value.trim(),
-    title_en:document.getElementById("titleEn").value.trim(),
-    category:document.getElementById("category").value,
-    content_ta:document.getElementById("contentTa").value.trim(),
-    content_en:document.getElementById("contentEn").value.trim(),
-    image_url:document.getElementById("imageUrl").value.trim()||null,
-    status,
-    published_at:status==="published"?(oldItem?.published_at||new Date().toISOString()):null,
-    updated_at:new Date().toISOString()
-  };
-  if(!record.title_ta||!record.content_ta){
-    showMessage("saveMessage",currentLanguage==="ta"?"தமிழ் தலைப்பும் செய்தி விவரமும் கட்டாயம்.":"Tamil title and content are required.");
+
+  if(!document.getElementById("titleTa").value.trim() ||
+     !document.getElementById("contentTa").value.trim()){
+    showMessage("saveMessage",
+      currentLanguage==="ta"
+      ?"தமிழ் தலைப்பும் செய்தி விவரமும் கட்டாயம்."
+      :"Tamil title and content are required."
+    );
     return;
   }
-  saveButton.disabled=true;saveButton.textContent=t("saving");
+
+  saveButton.disabled=true;
+  saveButton.textContent=t("saving");
+  hideMessage("saveMessage");
+
   try{
+    // Finish any pending translations before saving.
+    clearTimeout(translationTimers.title);
+    clearTimeout(translationTimers.content);
+
+    const translationTasks=[];
+
+    if(!titleEnglishManuallyEdited){
+      translationTasks.push(performTranslation("title",true));
+    }
+
+    if(!contentEnglishManuallyEdited){
+      translationTasks.push(performTranslation("content",true));
+    }
+
+    await Promise.all(translationTasks);
+
+    const oldItem=adminCache.find(item=>String(item.id)===editId);
+
+    const record={
+      title_ta:document.getElementById("titleTa").value.trim(),
+      title_en:document.getElementById("titleEn").value.trim(),
+      category:document.getElementById("category").value,
+      content_ta:document.getElementById("contentTa").value.trim(),
+      content_en:document.getElementById("contentEn").value.trim(),
+      image_url:document.getElementById("imageUrl").value.trim()||null,
+      status,
+      published_at:status==="published"
+        ?(oldItem?.published_at||new Date().toISOString())
+        :null,
+      updated_at:new Date().toISOString()
+    };
+
     let result;
-    if(editId) result=await db.from("news").update(record).eq("id",editId);
-    else result=await db.from("news").insert(record);
+
+    if(editId){
+      result=await db.from("news").update(record).eq("id",editId);
+    }else{
+      result=await db.from("news").insert(record);
+    }
+
     if(result.error) throw result.error;
+
     showMessage("saveMessage",editId?t("updated"):t("saved"));
+
     resetNewsForm();
     await loadAdminNews();
     await loadPublicNews();
+
   }catch(error){
     showMessage("saveMessage",t("saveError")+error.message);
   }finally{
@@ -379,32 +786,56 @@ document.getElementById("newsForm").addEventListener("submit",async function(e){
   }
 });
 
+// ==========================================
+// LOAD ADMIN NEWS
+// ==========================================
 async function loadAdminNews(){
   const {data,error}=await db.from("news").select("*").order("created_at",{ascending:false});
-  if(error){document.getElementById("adminNewsList").textContent=error.message;return;}
+
+  if(error){
+    document.getElementById("adminNewsList").textContent=error.message;
+    return;
+  }
+
   adminCache=data||[];
   renderAdminNews();
 }
 
 function renderAdminNews(){
   const container=document.getElementById("adminNewsList");
-  if(!adminCache.length){container.innerHTML='<div class="empty">'+escapeHTML(t("empty"))+'</div>';return;}
+
+  if(!adminCache.length){
+    container.innerHTML='<div class="empty">'+escapeHTML(t("empty"))+'</div>';
+    return;
+  }
+
   container.innerHTML=adminCache.map(item=>`
     <div class="admin-item">
       <h3>${escapeHTML(item.title_ta)}</h3>
       <p>${escapeHTML(item.title_en||"")}</p>
       <p>${escapeHTML(t("adminCategory"))}: ${escapeHTML(categoryName(item.category))}</p>
-      <span class="status ${item.status==="published"?"published":"draft"}">${escapeHTML(item.status==="published"?t("published"):t("draftStatus"))}</span>
+      <span class="status ${item.status==="published"?"published":"draft"}">
+        ${escapeHTML(item.status==="published"?t("published"):t("draftStatus"))}
+      </span>
       <div class="admin-actions">
         <button onclick="editNews('${escapeHTML(item.id)}')">${escapeHTML(t("edit"))}</button>
         <button class="danger" onclick="deleteNews('${escapeHTML(item.id)}')">${escapeHTML(t("delete"))}</button>
       </div>
-    </div>`).join("");
+    </div>
+  `).join("");
 }
 
+// ==========================================
+// EDIT NEWS
+// ==========================================
 function editNews(id){
   const item=adminCache.find(n=>String(n.id)===String(id));
-  if(!item){alert(t("notFound"));return;}
+
+  if(!item){
+    alert(t("notFound"));
+    return;
+  }
+
   document.getElementById("editId").value=item.id;
   document.getElementById("titleTa").value=item.title_ta||"";
   document.getElementById("titleEn").value=item.title_en||"";
@@ -413,45 +844,97 @@ function editNews(id){
   document.getElementById("contentEn").value=item.content_en||"";
   document.getElementById("imageUrl").value=item.image_url||"";
   document.getElementById("status").value=item.status||"draft";
+
+  // Allow automatic re-translation if Tamil text is changed.
+  titleEnglishManuallyEdited=false;
+  contentEnglishManuallyEdited=false;
+
+  setTranslationStatus("title","");
+  setTranslationStatus("content","");
+
   setLanguage(currentLanguage);
   document.getElementById("newsForm").scrollIntoView({behavior:"smooth"});
 }
 
+// ==========================================
+// DELETE NEWS
+// ==========================================
 async function deleteNews(id){
   if(!confirm(t("confirmDelete"))) return;
+
   const {error}=await db.from("news").delete().eq("id",id);
-  if(error){alert(t("deleteError")+error.message);return;}
+
+  if(error){
+    alert(t("deleteError")+error.message);
+    return;
+  }
+
   alert(t("deleted"));
   await loadAdminNews();
   await loadPublicNews();
 }
 
+// ==========================================
+// RESET NEWS FORM
+// ==========================================
 function resetNewsForm(){
   document.getElementById("newsForm").reset();
   document.getElementById("editId").value="";
+
+  clearTimeout(translationTimers.title);
+  clearTimeout(translationTimers.content);
+
+  translationVersions.title++;
+  translationVersions.content++;
+
+  titleEnglishManuallyEdited=false;
+  contentEnglishManuallyEdited=false;
+
+  setTranslationStatus("title","");
+  setTranslationStatus("content","");
+
   setLanguage(currentLanguage);
 }
 
+// ==========================================
 // LOAD PUBLIC NEWS
+// ==========================================
 async function loadPublicNews(){
-  const {data,error}=await db.from("news").select("*").eq("status","published").order("published_at",{ascending:false});
+  const {data,error}=await db
+    .from("news")
+    .select("*")
+    .eq("status","published")
+    .order("published_at",{ascending:false});
+
   if(error){
-    document.getElementById("publicNews").innerHTML='<div class="empty">'+escapeHTML(currentLanguage==="ta"?"செய்திகளை ஏற்ற முடியவில்லை.":"Unable to load news.")+'</div>';
-    console.error(error);return;
+    document.getElementById("publicNews").innerHTML=
+      '<div class="empty">'+
+      escapeHTML(currentLanguage==="ta"?"செய்திகளை ஏற்ற முடியவில்லை.":"Unable to load news.")+
+      '</div>';
+
+    console.error(error);
+    return;
   }
+
   newsCache=data||[];
+
   if(currentArticleId) renderArticle();
   else renderPublicNews(newsCache);
 }
 
+// ==========================================
 // CATEGORY FILTER
+// ==========================================
 function setCategory(category){
   currentCategory=category;
+
   const url=new URL(window.location.href);
   url.searchParams.delete("article");
   history.pushState({}, "", url);
+
   currentArticleId=null;
   renderRoute();
+
   const heading=document.getElementById("latest");
   if(heading) heading.scrollIntoView({behavior:"smooth"});
 }
@@ -459,12 +942,16 @@ function setCategory(category){
 document.querySelectorAll("#categoryNav a").forEach(link=>{
   link.addEventListener("click",function(e){
     e.preventDefault();
+
     const category=this.dataset.ta;
+
     if(category==="முகப்பு"){
       currentCategory="";
+
       const url=new URL(window.location.href);
       url.searchParams.delete("article");
       history.pushState({}, "", url);
+
       currentArticleId=null;
       renderRoute();
       window.scrollTo({top:0,behavior:"smooth"});
@@ -474,41 +961,85 @@ document.querySelectorAll("#categoryNav a").forEach(link=>{
   });
 });
 
+// ==========================================
 // PUBLIC NEWS LIST
+// Image and title are clickable.
+// ==========================================
 function renderPublicNews(news){
   const container=document.getElementById("publicNews");
+
   if(!news||news.length===0){
-    container.innerHTML='<div class="empty">'+escapeHTML(t("empty"))+'</div>';return;
+    container.innerHTML='<div class="empty">'+escapeHTML(t("empty"))+'</div>';
+    return;
   }
+
   const visibleNews=news.filter(item=>{
-    const matchesLanguage=currentLanguage==="ta"?(item.title_ta||item.content_ta):(item.title_en||item.content_en);
+    const matchesLanguage=currentLanguage==="ta"
+      ?(item.title_ta||item.content_ta)
+      :(item.title_en||item.content_en);
+
     const matchesCategory=!currentCategory||item.category===currentCategory;
+
     return matchesLanguage&&matchesCategory;
   });
+
   if(!visibleNews.length){
-    const message=currentCategory?t("noCategory"):(currentLanguage==="ta"?t("noTamil"):t("noEnglish"));
-    container.innerHTML='<div class="empty">'+escapeHTML(message)+'</div>';return;
+    const message=currentCategory
+      ?t("noCategory")
+      :(currentLanguage==="ta"?t("noTamil"):t("noEnglish"));
+
+    container.innerHTML='<div class="empty">'+escapeHTML(message)+'</div>';
+    return;
   }
+
   container.innerHTML=visibleNews.map(item=>{
     const title=currentLanguage==="ta"?item.title_ta:item.title_en;
     const content=currentLanguage==="ta"?item.content_ta:item.content_en;
-    const date=item.published_at?new Date(item.published_at).toLocaleDateString(currentLanguage==="ta"?"ta-IN":"en-IN"):"";
+    const date=item.published_at
+      ?new Date(item.published_at).toLocaleDateString(currentLanguage==="ta"?"ta-IN":"en-IN")
+      :"";
+
     const preview=(content||"").slice(0,180);
+    const articleId=escapeHTML(item.id);
+
     return `
       <article class="news-card">
-        ${item.image_url?`<button class="news-image-button" type="button" onclick="openArticle('${escapeHTML(item.id)}')" aria-label="${currentLanguage==="ta"?"முழுச் செய்தியைத் திறக்க":"Open full article"}"><img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(title||"")}" loading="lazy"></button>`:""}
-        <h3>${escapeHTML(title||"")}</h3>
+        ${item.image_url?`
+          <a class="news-card-image"
+             href="?article=${encodeURIComponent(item.id)}"
+             onclick="event.preventDefault();openArticle('${articleId}')">
+            <img src="${escapeHTML(item.image_url)}"
+                 alt="${escapeHTML(title||"")}"
+                 loading="lazy">
+          </a>
+        `:""}
+
+        <h3>
+          <a class="news-card-title"
+             href="?article=${encodeURIComponent(item.id)}"
+             onclick="event.preventDefault();openArticle('${articleId}')">
+            ${escapeHTML(title||"")}
+          </a>
+        </h3>
+
         <p><strong>${escapeHTML(categoryName(item.category))}</strong></p>
         <p class="news-date">${escapeHTML(date)}</p>
-        <p class="news-content">${escapeHTML(preview)}${content&&content.length>180?"...":""}</p>
-      </article>`;
+        <p class="news-content">
+          ${escapeHTML(preview)}${content&&content.length>180?"...":""}
+        </p>
+      </article>
+    `;
   }).join("");
 }
 
+// ==========================================
+// OPEN FULL ARTICLE
+// ==========================================
 function openArticle(id){
   const url=new URL(window.location.href);
   url.searchParams.delete("admin");
   url.searchParams.set("article",id);
+
   history.pushState({}, "", url);
   renderRoute();
 }
@@ -516,40 +1047,77 @@ function openArticle(id){
 function closeArticle(){
   const url=new URL(window.location.href);
   url.searchParams.delete("article");
+
   history.pushState({}, "", url);
   renderRoute();
 }
 
+// ==========================================
+// FULL ARTICLE VIEW
+// ==========================================
 function renderArticle(){
   const article=newsCache.find(item=>String(item.id)===String(currentArticleId));
   const view=document.getElementById("articleView");
-  if(!article){view.innerHTML='<p>'+escapeHTML(t("articleNotFound"))+'</p>';return;}
+
+  if(!article){
+    view.innerHTML='<p>'+escapeHTML(t("articleNotFound"))+'</p>';
+    return;
+  }
+
   const title=currentLanguage==="ta"?article.title_ta:article.title_en;
   const content=currentLanguage==="ta"?article.content_ta:article.content_en;
+
   if(!title&&!content){
-    view.innerHTML='<p>'+escapeHTML(currentLanguage==="ta"?"இந்தச் செய்தியின் ஆங்கிலப் பதிப்பு கிடைக்கவில்லை.":"English version not available.")+'</p>';return;
+    view.innerHTML='<p>'+
+      escapeHTML(currentLanguage==="ta"
+        ?"இந்தச் செய்தியின் ஆங்கிலப் பதிப்பு கிடைக்கவில்லை."
+        :"English version not available.")+
+      '</p>';
+    return;
   }
-  const date=article.published_at?new Date(article.published_at).toLocaleDateString(currentLanguage==="ta"?"ta-IN":"en-IN"):"";
+
+  const date=article.published_at
+    ?new Date(article.published_at).toLocaleDateString(currentLanguage==="ta"?"ta-IN":"en-IN")
+    :"";
+
   const shareUrl=window.location.href;
+
   view.innerHTML=`
-    <button class="article-back" onclick="closeArticle()">${currentLanguage==="ta"?"← செய்திகளுக்குத் திரும்பு":"← Back to News"}</button>
+    <button class="article-back" onclick="closeArticle()">
+      ${currentLanguage==="ta"?"← செய்திகளுக்குத் திரும்பு":"← Back to News"}
+    </button>
+
     <h1>${escapeHTML(title||"")}</h1>
     <p><strong>${escapeHTML(categoryName(article.category))}</strong></p>
     <p class="news-date">${escapeHTML(date)}</p>
-    ${article.image_url?`<img src="${escapeHTML(article.image_url)}" alt="${escapeHTML(title||"")}">`:""}
+
+    ${article.image_url
+      ?`<img src="${escapeHTML(article.image_url)}" alt="${escapeHTML(title||"")}">`
+      :""}
+
     <div class="article-content">${escapeHTML(content||"")}</div>
+
     <div class="article-actions">
-      <a href="https://wa.me/?text=${encodeURIComponent((title||"")+" "+shareUrl)}" target="_blank" rel="noopener">WhatsApp Share</a>
-      <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">Facebook Share</a>
-    </div>`;
+      <a href="https://wa.me/?text=${encodeURIComponent((title||"")+" "+shareUrl)}"
+         target="_blank" rel="noopener">WhatsApp Share</a>
+
+      <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}"
+         target="_blank" rel="noopener">Facebook Share</a>
+    </div>
+  `;
 }
 
+// ==========================================
+// ROUTE HANDLING
+// ==========================================
 function renderRoute(){
   const params=new URLSearchParams(window.location.search);
   currentArticleId=params.get("article");
+
   const list=document.getElementById("publicNews");
   const heading=document.getElementById("latest");
   const articleView=document.getElementById("articleView");
+
   if(currentArticleId){
     list.style.display="none";
     heading.style.display="none";
@@ -561,17 +1129,22 @@ function renderRoute(){
     articleView.style.display="none";
     renderPublicNews(newsCache);
   }
+
   window.scrollTo(0,0);
 }
 
 window.addEventListener("popstate",renderRoute);
 
+// ==========================================
 // AUTH STATE
+// ==========================================
 db.auth.onAuthStateChange(()=>{
   setTimeout(()=>checkAdmin(),0);
 });
 
+// ==========================================
 // START WEBSITE
+// ==========================================
 (async function startWebsite(){
   setLanguage(currentLanguage);
   await checkAdmin();
