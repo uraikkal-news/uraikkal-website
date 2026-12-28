@@ -4,76 +4,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 <title>Contact Us | URAIKKAL</title>
+<meta name="description" content="URAIKKAL செய்தி இணையதளத்திற்கு செய்திகள், புகார்கள் மற்றும் கருத்துகளை அனுப்புங்கள்.">
+
 <style>
 *{box-sizing:border-box}
+
 body{
     margin:0;
-    font-family:Arial,sans-serif;
-    background:#f5f7fa;
+    font-family:Arial,"Noto Sans Tamil",sans-serif;
+    background:#f4f6f9;
     color:#222;
-    line-height:1.8;
 }
+
 header{
     background:#fff;
-    padding:22px;
+    padding:22px 15px;
     text-align:center;
-    border-bottom:1px solid #ddd;
+    border-bottom:3px solid #b5121b;
 }
-header h1{margin:0;color:#172b4d}
-main{
-    max-width:850px;
-    margin:35px auto;
-    padding:30px;
+
+header h1{
+    margin:0;
+    color:#b5121b;
+    font-size:30px;
+}
+
+header p{
+    margin:7px 0 0;
+    color:#555;
+}
+
+.container{
+    max-width:720px;
+    margin:25px auto;
+    padding:25px;
     background:#fff;
-    border-radius:10px;
+    border-radius:12px;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
 }
-h2{color:#172b4d}
-a{color:#075bb5;text-decoration:none}
-a:hover{text-decoration:underline}
+
+h2{color:#b5121b;margin-top:0}
+
+.intro{
+    line-height:1.8;
+    color:#555;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin:17px 0 7px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:7px;
+    font-size:16px;
+    font-family:inherit;
+}
+
+textarea{
+    min-height:140px;
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    margin-top:22px;
+    padding:14px;
+    border:0;
+    border-radius:7px;
+    background:#b5121b;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{background:#8f0d15}
+
+.note{
+    background:#fff6e6;
+    padding:12px;
+    border-left:4px solid #e6a000;
+    border-radius:5px;
+    font-size:14px;
+    line-height:1.7;
+    margin-top:18px;
+}
+
+.contact{
+    text-align:center;
+    margin-top:25px;
+    line-height:1.8;
+}
+
+.contact a{color:#b5121b}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    color:#b5121b;
+    text-decoration:none;
+    font-weight:bold;
+}
+
 footer{
     text-align:center;
     padding:20px;
-    background:#fff;
-    border-top:1px solid #ddd;
+    color:#666;
 }
+
+.success{
+    display:none;
+    background:#e7f7ec;
+    color:#176b32;
+    padding:15px;
+    border-radius:7px;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>URAIKKAL | உரைக்கல்</h1>
-<p>நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
+    <h1>URAIKKAL | உரைக்கல்</h1>
+    <p>நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
 </header>
 
-<main>
-<h2>தொடர்புக்கு | Contact Us</h2>
+<div class="container">
 
-<p>
-URAIKKAL செய்தி இணையதளத்தைத் தொடர்புகொள்ள
-கீழே உள்ள மின்னஞ்சல் முகவரியைப் பயன்படுத்துங்கள்.
+<div id="successMessage" class="success">
+    உங்கள் தகவல் வெற்றிகரமாக அனுப்பப்பட்டது. நன்றி!
+    <br>
+    Your message has been submitted successfully.
+</div>
+
+<h2>செய்தி மற்றும் புகார் அனுப்புங்கள்</h2>
+
+<p class="intro">
+உங்களிடம் ஏதேனும் செய்தித் தகவல், பொதுப் பிரச்சினை,
+புகார் அல்லது முக்கியமான தகவல் உள்ளதா?
+அதை URAIKKAL செய்தி இணையதளத்திற்குத் தெரிவியுங்கள்.
+உங்கள் தகவல்களை நாங்கள் வரவேற்கிறோம்.
 </p>
 
-<h3>மின்னஞ்சல் | Email</h3>
-<p>
-<a href="mailto:uraikkalnews@gmail.com">
-uraikkalnews@gmail.com
+<form action="https://formsubmit.co/uraikkalnews@gmail.com"
+      method="POST"
+      enctype="multipart/form-data">
+
+    <input type="hidden" name="_subject" value="New News / Complaint - URAIKKAL">
+
+    <input type="hidden" name="_template" value="table">
+
+    <input type="hidden" name="_next" value="https://uraikkal-website.pages.dev/contact.html?sent=1">
+
+    <label>உங்கள் பெயர் | Your Name *</label>
+    <input type="text" name="Name" required
+           placeholder="உங்கள் பெயரை உள்ளிடவும்">
+
+    <label>மின்னஞ்சல் | Email *</label>
+    <input type="email" name="Email" required
+           placeholder="உங்கள் மின்னஞ்சல் முகவரி">
+
+    <label>தொலைபேசி எண் | Phone Number</label>
+    <input type="tel" name="Phone"
+           placeholder="தொலைபேசி எண்">
+
+    <label>தகவல் வகை | Submission Type *</label>
+
+    <select name="Submission Type" required>
+        <option value="">தேர்வு செய்யவும்</option>
+        <option value="News">செய்தி | News</option>
+        <option value="Complaint">புகார் | Complaint</option>
+        <option value="Public Issue">பொதுப் பிரச்சினை | Public Issue</option>
+        <option value="Feedback">கருத்து / ஆலோசனை | Feedback</option>
+        <option value="Others">மற்றவை | Others</option>
+    </select>
+
+    <label>தலைப்பு | Subject *</label>
+    <input type="text" name="Subject" required
+           placeholder="தகவலின் தலைப்பு">
+
+    <label>விவரங்கள் | Message *</label>
+    <textarea name="Message" required
+              placeholder="உங்கள் செய்தி அல்லது புகாரை விரிவாக எழுதுங்கள்..."></textarea>
+
+    <label>புகைப்படம் / ஆவணம் இணைக்கவும் | Attachment</label>
+    <input type="file" name="attachment"
+           accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx">
+
+    <div class="note">
+        குறிப்பு: உண்மையான தகவல்களை மட்டுமே அனுப்பவும்.
+        தனிப்பட்ட அல்லது ரகசியத் தகவல்களைப் பகிர வேண்டாம்.
+        இணைப்புக் கோப்புகளுக்கு FormSubmit அனுமதிக்கும்
+        அளவு மற்றும் கோப்பு வகை வரம்புகள் பொருந்தும்.
+    </div>
+
+    <button type="submit">
+        தகவலை அனுப்புங்கள் | Submit
+    </button>
+
+</form>
+
+<div class="contact">
+    <h3>மின்னஞ்சல் | Email</h3>
+    <a href="mailto:uraikkalnews@gmail.com">
+        uraikkalnews@gmail.com
+    </a>
+
+    <p>
+        உண்மையான செய்திகள், நேர்மையான பார்வை.
+        வாசகர்களின் கருத்துகள், ஆலோசனைகள் மற்றும்
+        செய்தித் தகவல்களை வரவேற்கிறோம்.
+    </p>
+</div>
+
+<a class="back" href="index.html">
+    ← முகப்புப் பக்கத்திற்குச் செல்ல
 </a>
-</p>
 
-<h3>எங்கள் நோக்கம்</h3>
-<p>
-உண்மையான செய்திகள், நேர்மையான பார்வை.
-வாசகர்களின் கருத்துகள், ஆலோசனைகள் மற்றும்
-செய்தித் தகவல்களை வரவேற்கிறோம்.
-</p>
-
-<p><a href="index.html">← முகப்புப் பக்கத்திற்குச் செல்ல</a></p>
-</main>
+</div>
 
 <footer>
-<p>© 2026 URAIKKAL. All Rights Reserved.</p>
+    © 2026 URAIKKAL. All Rights Reserved.
 </footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+if(params.get("sent")==="1"){
+    document.getElementById("successMessage").style.display="block";
+}
+</script>
 
 </body>
 </html>
