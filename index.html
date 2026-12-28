@@ -31,7 +31,10 @@ h2{color:#102b46;margin-top:30px}
 .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .news-card{background:white;padding:20px;border-radius:8px;box-shadow:0 2px 8px #0001;border-top:4px solid #d69b22}
 .news-card h3{color:#102b46;margin-top:0}
-.news-card img{width:100%;max-height:220px;object-fit:cover;border-radius:6px}
+.news-card img{width:100%;max-height:220px;object-fit:cover;border-radius:6px;display:block}
+.news-image-button{display:block;width:100%;padding:0;margin:0 0 12px;background:transparent;border:0;border-radius:6px;cursor:pointer}
+.news-image-button:hover{background:transparent;opacity:.92}
+.news-image-button:focus-visible{outline:3px solid #d69b22;outline-offset:3px}
 .news-date{font-size:12px;color:#777}
 .news-content{line-height:1.7;white-space:pre-wrap}
 footer{background:#102b46;color:white;text-align:center;padding:25px 12px;margin-top:35px;line-height:1.8}
@@ -160,7 +163,6 @@ main{padding:12px}.article-view{padding:15px}.article-view h1{font-size:23px}
 <div id="publicNews" class="news-grid"><div class="empty" id="loadingMessage">செய்திகள் ஏற்றப்படுகின்றன...</div></div>
 </main>
 
-<footer>
 <footer>
 <p><strong>URAIKKAL | உரைக்கல்</strong></p>
 <p id="footerTagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
@@ -494,12 +496,11 @@ function renderPublicNews(news){
     const preview=(content||"").slice(0,180);
     return `
       <article class="news-card">
-        ${item.image_url?`<img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(title||"")}" loading="lazy">`:""}
+        ${item.image_url?`<button class="news-image-button" type="button" onclick="openArticle('${escapeHTML(item.id)}')" aria-label="${currentLanguage==="ta"?"முழுச் செய்தியைத் திறக்க":"Open full article"}"><img src="${escapeHTML(item.image_url)}" alt="${escapeHTML(title||"")}" loading="lazy"></button>`:""}
         <h3>${escapeHTML(title||"")}</h3>
         <p><strong>${escapeHTML(categoryName(item.category))}</strong></p>
         <p class="news-date">${escapeHTML(date)}</p>
         <p class="news-content">${escapeHTML(preview)}${content&&content.length>180?"...":""}</p>
-        <button onclick="openArticle('${escapeHTML(item.id)}')">${currentLanguage==="ta"?"முழுச் செய்தியைப் படிக்க":"Read Full Article"}</button>
       </article>`;
   }).join("");
 }
