@@ -12,12 +12,86 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#222}
 header{background:#102b46;color:white;text-align:center;padding:25px 15px}
-.site-logo{width:260px;height:180px;max-width:90%;object-fit:contain;display:block;margin:0 auto 15px}
-.brand{font-size:30px;font-weight:bold;letter-spacing:1px}
-.tagline{font-size:18px;margin-top:10px;color:#f5d76e}
-.editor{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 5px}
-.editor-photo{width:150px;height:150px;border-radius:50%;object-fit:contain;object-position:center;background:white;border:3px solid white;flex-shrink:0}
-.editor-name{text-align:left;line-height:1.7;font-size:15px}
+
+/* HEADER DESIGN */
+header{
+  background:#ffffff;
+  color:#222222;
+  text-align:left;
+  padding:20px 25px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* LOGO LEFT SIDE */
+.site-logo{
+  width:180px;
+  height:130px;
+  max-width:90%;
+  object-fit:contain;
+  display:block;
+  margin:0 0 5px 0;
+}
+
+/* TAMIL BRAND NAME ANIMATION */
+.brand{
+  font-size:30px;
+  font-weight:bold;
+  letter-spacing:1px;
+  color:#102b46;
+  width:max-content;
+  position:relative;
+  animation:uraikkalFlight 35s linear infinite;
+}
+
+@keyframes uraikkalFlight{
+  0%{
+    transform:translateX(-120vw);
+  }
+  14%{
+    transform:translateX(0);
+  }
+  86%{
+    transform:translateX(0);
+  }
+  100%{
+    transform:translateX(120vw);
+  }
+}
+
+/* TAGLINE */
+.tagline{
+  font-size:18px;
+  margin-top:10px;
+  color:#102b46;
+}
+
+/* EDITOR */
+.editor{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  margin:22px 0 5px;
+}
+
+.editor-photo{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  object-fit:contain;
+  object-position:center;
+  background:white;
+  border:3px solid #dddddd;
+  flex-shrink:0;
+}
+
+.editor-name{
+  text-align:left;
+  line-height:1.7;
+  font-size:15px;
+  color:#222222;
+}
 .top{background:white;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 button{padding:10px 15px;border:0;border-radius:5px;background:#102b46;color:white;cursor:pointer;margin:3px;font-size:14px}
 button:hover{background:#d69b22}
@@ -133,7 +207,7 @@ main{padding:12px}
 <body>
 <header>
 <img class="site-logo" src="ChatGPT%20Image%20Dec%2027%2C%202026%2C%2008_37_42%20PM.webp" alt="URAIKKAL Logo">
-<div class="brand">URAIKKAL | உரைக்கல்</div>
+<div class="brand">உரைக்கல்</div>
 <div class="tagline" id="tagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</div>
 <div class="editor">
 <img class="editor-photo" src="Vinoth%20Ramakrishnan.jpg" alt="Editor">
