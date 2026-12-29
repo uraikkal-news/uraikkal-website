@@ -249,7 +249,26 @@ footer a:visited,
 footer a:hover{
   color:#000000 !important;
 }
+/* CHARACTER BY CHARACTER FLYING ANIMATION */
+.brand,
+.tagline{
+  white-space:nowrap;
+  overflow:visible;
+}
 
+.brand span,
+.tagline span{
+  display:inline-block;
+  animation:letterFly 20s linear infinite;
+  animation-delay:calc(var(--i) * 0.07s);
+}
+
+@keyframes letterFly{
+  0%{transform:translateX(-120vw);}
+  15%{transform:translateX(0);}
+  45%{transform:translateX(0);}
+  100%{transform:translateX(120vw);}
+}
 </style>
 </head>
 
@@ -1555,6 +1574,32 @@ db.auth.onAuthStateChange(()=>{
   await loadPublicNews();
   renderRoute();
 })();
+</script>
+  <script>
+/* CHARACTER BY CHARACTER FLYING TEXT */
+function animateFlyingText(selector){
+  document.querySelectorAll(selector).forEach(element => {
+    const originalText = element.textContent;
+    const segmenter = new Intl.Segmenter("ta", {
+      granularity:"grapheme"
+    });
+
+    element.innerHTML = "";
+
+    let index = 0;
+
+    for(const item of segmenter.segment(originalText)){
+      const span = document.createElement("span");
+      span.textContent = item.segment;
+      span.style.setProperty("--i", index);
+      element.appendChild(span);
+      index++;
+    }
+  });
+}
+
+animateFlyingText(".brand");
+animateFlyingText(".tagline");
 </script>
 </body>
 </html>
