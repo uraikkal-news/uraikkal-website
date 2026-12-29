@@ -264,13 +264,27 @@ footer a:hover{
   animation-delay:calc(var(--i) * 0.18s);
 }
 @keyframes letterFly{
-  0%{transform:translateX(-120vw);}
-  15%{transform:translateX(0);}
-  45%{transform:translateX(0);}
-  100%{transform:translateX(120vw);}
+  0%{
+    transform:translateX(-120vw);
+    opacity:0;
+  }
+  15%{
+    transform:translateX(0);
+    opacity:1;
+  }
+  45%{
+    transform:translateX(0);
+    opacity:1;
+  }
+  46%{
+    transform:translateX(0);
+    opacity:0;
+  }
+  100%{
+    transform:translateX(0);
+    opacity:0;
+  }
 }
-</style>
-</head>
 
 <body>
 <header>
