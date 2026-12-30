@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ta">
 <head>
@@ -569,10 +568,93 @@ footer a:hover{
 
   .article-content{font-size:16px}
 }
+
+/* ==========================================
+   URAIKKAL AUTHENTICATION GATE + ANIMATED LOGIN
+   ========================================== */
+#authScreen{display:none;min-height:100vh;padding:clamp(14px,3vw,42px);align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#1b67a7 0,#071a36 42%,#030b1c 100%);isolation:isolate}
+body.auth-required #authScreen{display:flex}
+body.auth-required header,body.auth-required .top,body.auth-required nav,body.auth-required main,body.auth-required footer{display:none!important}
+#authScreen:before,#authScreen:after{content:"";position:absolute;border:1px solid rgba(95,190,255,.25);border-radius:50%;width:65vw;height:65vw;max-width:900px;max-height:900px;animation:authOrbit 24s linear infinite;z-index:-1}
+#authScreen:after{width:85vw;height:85vw;animation-duration:38s;animation-direction:reverse;border-color:rgba(255,255,255,.12)}
+@keyframes authOrbit{to{transform:rotate(360deg)}}
+.auth-shell{width:min(1240px,100%);min-height:min(760px,calc(100vh - 48px));display:grid;grid-template-columns:1.02fr .98fr;border:1px solid rgba(255,255,255,.35);border-radius:28px;overflow:hidden;background:rgba(255,255,255,.10);box-shadow:0 30px 90px rgba(0,0,0,.42);backdrop-filter:blur(18px);animation:authRise .9s ease both}
+@keyframes authRise{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+.auth-visual{position:relative;min-height:620px;overflow:hidden;background:linear-gradient(145deg,#0c3764,#07142c)}
+.auth-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;filter:saturate(1.06);animation:visualDrift 22s ease-in-out infinite alternate}
+@keyframes visualDrift{from{transform:scale(1)}to{transform:scale(1.09) translateX(-1.5%)}}
+.auth-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,46,.04) 20%,rgba(4,17,40,.78) 100%)}
+.auth-visual-copy{position:absolute;z-index:2;left:30px;right:25px;bottom:28px;color:white;text-shadow:0 2px 15px #00152e}
+.auth-visual-copy h1{font-size:clamp(24px,3vw,38px);margin:0 0 8px}
+.auth-visual-copy p{margin:0;color:#e9f5ff;font-size:16px}
+.auth-glow{position:absolute;z-index:1;width:250px;height:250px;border:1px solid rgba(116,220,255,.45);border-radius:50%;top:24%;left:24%;box-shadow:0 0 35px rgba(39,170,255,.24),inset 0 0 35px rgba(39,170,255,.18);animation:globePulse 5s ease-in-out infinite}
+.auth-glow:before,.auth-glow:after{content:"";position:absolute;inset:20px;border:1px dashed rgba(169,232,255,.55);border-radius:50%;animation:authOrbit 18s linear infinite}
+.auth-glow:after{inset:-22px;transform:rotateX(65deg);border-style:solid;animation-duration:12s}
+@keyframes globePulse{50%{box-shadow:0 0 65px rgba(39,170,255,.42),inset 0 0 55px rgba(39,170,255,.25)}}
+.auth-card-wrap{display:flex;align-items:center;justify-content:center;padding:clamp(22px,4vw,54px);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(235,245,255,.92));position:relative}
+.auth-card{width:min(440px,100%);color:#102b46}
+.auth-brand{font-weight:800;font-size:30px;letter-spacing:.2px;margin:0;text-align:center}
+.auth-subtitle{text-align:center;color:#54708d;margin:7px 0 26px}
+.auth-mode-title{text-align:center;font-size:20px;margin:0 0 20px;color:#102b46}
+.auth-field{margin:13px 0}
+.auth-field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#294866}
+.auth-field input{width:100%;padding:14px 15px;border:1px solid #c7d7e8;border-radius:12px;font-size:15px;background:#fff;color:#152f4b;outline:none;transition:.25s}
+.auth-field input:focus{border-color:#1674d1;box-shadow:0 0 0 4px rgba(22,116,209,.12)}
+.auth-primary,.auth-secondary{width:100%;border:0;border-radius:12px;padding:14px 16px;margin:8px 0 0;font-weight:700;font-size:15px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.auth-primary{background:linear-gradient(100deg,#0878e8,#183dc9);box-shadow:0 9px 22px rgba(19,79,194,.25);color:#fff}
+.auth-secondary{background:#fff;border:1px solid #cbd8e8;color:#16365c}
+.auth-primary:hover,.auth-secondary:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(12,58,120,.18)}
+.auth-links{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:12px 0;color:#174fb8;font-size:13px}
+.auth-links button,.auth-switch button{background:none;border:0;color:#174fb8;padding:0;margin:0;font-weight:700;cursor:pointer}
+.auth-switch{text-align:center;margin:19px 0 0;color:#526982;font-size:14px}
+.auth-message{padding:11px 13px;border-radius:10px;background:#eaf3ff;color:#17416e;margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+.auth-message.error{background:#fff0ef;color:#a52a24}
+.auth-small{text-align:center;font-size:11px;color:#6b7f95;margin-top:20px}
+.auth-language{position:absolute;top:16px;right:18px;z-index:3}
+.auth-language button{padding:7px 10px;background:rgba(9,40,78,.10);color:#14385e}
+.auth-admin-note{display:none;text-align:center;background:#fff4dc;color:#80530a;padding:8px;border-radius:8px;font-size:12px;margin-bottom:14px}
+body.admin-route .auth-admin-note{display:block}
+body.admin-route .auth-switch,body.admin-route #googleLogin,body.admin-route #forgotPassword,body.admin-route #authNameField,body.admin-route #confirmPasswordField{display:none!important}
+@media(max-width:820px){.auth-shell{grid-template-columns:1fr;max-width:560px}.auth-visual{min-height:260px;height:32vh}.auth-visual img{object-position:25% 35%}.auth-glow{width:150px;height:150px;top:12%;left:13%}.auth-visual-copy{left:20px;bottom:17px}.auth-visual-copy h1{font-size:23px}.auth-visual-copy p{font-size:13px}.auth-card-wrap{padding:26px 22px}}
+@media(max-width:430px){#authScreen{padding:0}.auth-shell{min-height:100vh;border-radius:0}.auth-visual{min-height:215px}.auth-card-wrap{padding:22px 18px}.auth-brand{font-size:25px}}
+@media(prefers-reduced-motion:reduce){#authScreen:before,#authScreen:after,.auth-shell,.auth-visual img,.auth-glow,.auth-glow:before,.auth-glow:after{animation:none!important}}
+
 </style>
 </head>
 
-<body>
+<body class="auth-required">
+
+<div id="authScreen" aria-label="URAIKKAL Login">
+  <div class="auth-language"><button type="button" onclick="setLanguage('ta')">தமிழ்</button><button type="button" onclick="setLanguage('en')">English</button></div>
+  <div class="auth-shell">
+    <section class="auth-visual">
+      <img src="login-art.png" alt="URAIKKAL editor and news visual">
+      <div class="auth-glow" aria-hidden="true"></div>
+      <div class="auth-visual-copy"><h1>உரைக்கல்</h1><p>நிமிர்ந்து நில் — இது வெளிச்சத்தின் வாசல்</p></div>
+    </section>
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+        <h1 class="auth-brand">Welcome to <span style="color:#d92332">URAIKKAL</span></h1>
+        <p class="auth-subtitle">Stay Informed · Stay Ahead</p>
+        <div class="auth-admin-note">Administrator access · நிர்வாகி உள்நுழைவு</div>
+        <h2 class="auth-mode-title" id="authModeTitle">User Login</h2>
+        <form id="authForm" novalidate>
+          <div class="auth-field" id="authNameField" style="display:none"><label for="authFullName">Full Name / முழுப் பெயர்</label><input id="authFullName" type="text" autocomplete="name" placeholder="Your full name"></div>
+          <div class="auth-field"><label for="authEmail">Email Address / மின்னஞ்சல்</label><input id="authEmail" type="email" autocomplete="username" required placeholder="Enter your email address"></div>
+          <div class="auth-field"><label for="authPassword">Password / கடவுச்சொல்</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters"></div>
+          <div class="auth-field" id="confirmPasswordField" style="display:none"><label for="authConfirmPassword">Confirm Password / கடவுச்சொல்லை உறுதிப்படுத்தவும்</label><input id="authConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter your password"></div>
+          <div class="auth-links"><span id="authRememberLabel">Secure sign-in</span><button type="button" id="forgotPassword">Forgot Password?</button></div>
+          <button class="auth-primary" type="submit" id="authSubmit">Login</button>
+        </form>
+        <button class="auth-secondary" type="button" id="googleLogin">Continue with Google</button>
+        <p class="auth-switch" id="authSwitchText">New to URAIKKAL? <button type="button" id="switchAuthMode">Create Your Account</button></p>
+        <div id="authMessage" class="auth-message" role="status" aria-live="polite" style="display:none"></div>
+        <p class="auth-small">Your account is protected by Supabase Authentication.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
 
 <header>
   <img class="site-logo"
@@ -638,34 +720,11 @@ footer a:hover{
   <p id="welcomeSubtext">உண்மையான செய்திகள் • நேர்மையான பார்வை</p>
 </section>
 
-<section id="loginPanel" class="panel hidden">
-
-  <h2 id="loginHeading">நிர்வாகி உள்நுழைவு</h2>
-
-  <p id="loginDescription">
-    URAIKKAL நிர்வாகி மட்டுமே உள்நுழைய முடியும்.
-  </p>
-
-  <form id="loginForm">
-
-    <div class="form-group">
-      <label id="loginEmailLabel" for="loginEmail">
-        நிர்வாகி மின்னஞ்சல்
-      </label>
-
-      <input type="email" id="loginEmail" required
-             placeholder="Enter admin email">
-    </div>
-
-    <button class="primary" type="submit" id="loginButton">
-      Login Link அனுப்பவும்
-    </button>
-
-  </form>
-
-  <div id="loginMessage" class="message hidden"></div>
-
-  <button onclick="hideLogin()" id="closeLoginButton">மூடு</button>
+<section id="loginPanel" class="panel hidden" aria-hidden="true">
+  <h2 id="loginHeading">Login</h2><p id="loginDescription">Sign in</p>
+  <label id="loginEmailLabel" for="loginEmail">Email</label><input id="loginEmail" type="email">
+  <button id="loginButton" type="button">Login</button><div id="loginMessage" class="message hidden"></div>
+  <button id="closeLoginButton" type="button">Close</button>
 </section>
 
 <section id="adminPanel" class="hidden">
@@ -817,6 +876,8 @@ footer a:hover{
 const SUPABASE_URL = "https://jyyfntdpvevcsaieirof.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-Au5DLSF-zvB6Fk-nojGqA_IK9TC0Qt";
 const ADMIN_EMAIL = "skvfamily.2025@gmail.com";
+// IMPORTANT: protect INSERT/UPDATE/DELETE on the news table with Supabase RLS policies.
+// Client-side admin email checks are UI routing only, not database authorization.
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -1459,6 +1520,7 @@ function setLanguage(lang){
   document.getElementById("loginEmailLabel").textContent=d.loginEmail;
   document.getElementById("loginButton").textContent=d.sendLogin;
   document.getElementById("closeLoginButton").textContent=d.close;
+  if(document.getElementById("authModeTitle"))setAuthMode(authMode);
   document.getElementById("dashboardHeading").textContent=d.dashboard;
   document.getElementById("logoutButton").textContent=d.logout;
 
@@ -1496,139 +1558,131 @@ function setLanguage(lang){
 }
 
 // ==========================================
-// COMMON MESSAGE FUNCTIONS
+// AUTHENTICATION: READER + ADMIN
 // ==========================================
+let authMode = "login";
+const adminRoute = new URLSearchParams(location.search).get("admin") === "1";
+if(adminRoute) document.body.classList.add("admin-route");
 
-function showLogin(){
-
-  document.getElementById("loginPanel").classList.remove("hidden");
-
-  document.getElementById("loginPanel").scrollIntoView({
-    behavior:"smooth"
-  });
+function setAuthMessage(message,isError=false){
+  const el=document.getElementById("authMessage");
+  el.textContent=message; el.style.display="block";
+  el.classList.toggle("error",!!isError);
+}
+function clearAuthMessage(){const el=document.getElementById("authMessage");el.textContent="";el.style.display="none";el.classList.remove("error");}
+function setAuthMode(mode){
+  authMode=mode;
+  clearAuthMessage();
+  const registering=mode==="register";
+  document.getElementById("authNameField").style.display=registering?"block":"none";
+  document.getElementById("confirmPasswordField").style.display=registering?"block":"none";
+  document.getElementById("authModeTitle").textContent=adminRoute?"Administrator Login":(registering?"Create Your Account":"User Login");
+  document.getElementById("authSubmit").textContent=adminRoute?"Admin Login":(registering?"Create Account":"Login");
+  document.getElementById("authSwitchText").style.display=adminRoute?"none":"block";
+  document.getElementById("googleLogin").style.display=adminRoute?"none":"block";
+  document.getElementById("forgotPassword").style.display=adminRoute?"none":"inline";
+  document.getElementById("authPassword").autocomplete=registering?"new-password":"current-password";
 }
 
-function hideLogin(){
-  document.getElementById("loginPanel").classList.add("hidden");
-}
+document.getElementById("switchAuthMode").addEventListener("click",()=>{
+  setAuthMode(authMode==="login"?"register":"login");
+  document.getElementById("authSwitchText").innerHTML=authMode==="register"
+    ?'Already registered? <button type="button" id="switchAuthMode">Login</button>'
+    :'New to URAIKKAL? <button type="button" id="switchAuthMode">Create Your Account</button>';
+  document.getElementById("switchAuthMode").addEventListener("click",()=>setAuthMode(authMode==="login"?"register":"login"));
+});
 
-function showMessage(id,message){
+function showLogin(){document.body.classList.add("auth-required");}
+function hideLogin(){document.body.classList.remove("auth-required");}
+function showMessage(id,message){const el=document.getElementById(id);el.textContent=message;el.classList.remove("hidden");}
+function hideMessage(id){document.getElementById(id).classList.add("hidden");}
 
-  const el=document.getElementById(id);
-
-  el.textContent=message;
-  el.classList.remove("hidden");
-}
-
-function hideMessage(id){
-  document.getElementById(id).classList.add("hidden");
-}
-
-// ==========================================
-// ADMIN LOGIN
-// ==========================================
-
-document.getElementById("loginForm").addEventListener("submit",async function(e){
-
-  e.preventDefault();
-
-  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
-  const button=document.getElementById("loginButton");
-
-  if(email!==ADMIN_EMAIL){
-    showMessage("loginMessage",t("loginDenied"));
-    return;
-  }
-
-  button.disabled=true;
-  button.textContent=t("saving");
-
+// User registration / sign-in. Supabase email confirmation must be enabled in project settings.
+document.getElementById("authForm").addEventListener("submit",async function(e){
+  e.preventDefault(); clearAuthMessage();
+  const email=document.getElementById("authEmail").value.trim().toLowerCase();
+  const password=document.getElementById("authPassword").value;
+  const submit=document.getElementById("authSubmit");
+  if(!email||!password){setAuthMessage("Please enter your email and password.",true);return;}
+  if(password.length<8){setAuthMessage("Password must contain at least 8 characters.",true);return;}
+  submit.disabled=true;
   try{
+    if(authMode==="register"&&!adminRoute){
+      const fullName=document.getElementById("authFullName").value.trim();
+      const confirm=document.getElementById("authConfirmPassword").value;
+      if(!fullName){setAuthMessage("Please enter your full name.",true);return;}
+      if(password!==confirm){setAuthMessage("Passwords do not match.",true);return;}
+      const redirectTo=new URL(location.href);redirectTo.searchParams.delete("admin");redirectTo.searchParams.delete("article");redirectTo.hash="";
+      const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:redirectTo.toString(),data:{full_name:fullName}}});
+      if(error)throw error;
+      if(data.session && data.user?.email_confirmed_at){setAuthMessage("Account created. Your email is verified and you can now enter URAIKKAL.");await checkAdmin();await loadPublicNews();}
+      else if(data.session && !data.user?.email_confirmed_at){await db.auth.signOut();setAuthMessage("Please enable email confirmations in Supabase Authentication settings. Then register again and verify your email.",true);}
+      else setAuthMessage("Registration successful. Please open the verification link sent to your email. After verification, return here and log in.");
+    }else{
+      const {data,error}=await db.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      if(!data.user?.email_confirmed_at){await db.auth.signOut();throw new Error("Please verify your email before signing in.");}
+      if(adminRoute&&email!==ADMIN_EMAIL){await db.auth.signOut();throw new Error("This account is not authorised for administrator access.");}
+      if(!adminRoute&&email===ADMIN_EMAIL){setAuthMessage("Administrator account verified. Open the dedicated Admin URL to manage news.");}
+      await checkAdmin();
+      if(!adminRoute){await loadPublicNews();renderRoute();}
+    }
+  }catch(error){setAuthMessage(error.message||"Authentication failed. Please try again.",true);}
+  finally{submit.disabled=false;}
+});
 
-    const redirectURL=new URL(window.location.href);
-
-    redirectURL.searchParams.set("admin","1");
-    redirectURL.searchParams.delete("article");
-    redirectURL.hash="";
-
-    const {error}=await db.auth.signInWithOtp({
-
-      email,
-
-      options:{
-        emailRedirectTo:redirectURL.toString(),
-        shouldCreateUser:false
-      }
-
-    });
-
+document.getElementById("googleLogin").addEventListener("click",async()=>{
+  clearAuthMessage();
+  try{
+    const redirectTo=new URL(location.href);redirectTo.searchParams.delete("admin");redirectTo.searchParams.delete("article");redirectTo.hash="";
+    const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:redirectTo.toString()}});
     if(error)throw error;
+  }catch(error){setAuthMessage(error.message,true);}
+});
 
-    showMessage("loginMessage",t("loginSent"));
-
-  }catch(error){
-
-    showMessage(
-      "loginMessage",
-      (currentLanguage==="ta"?"உள்நுழைவு பிழை: ":"Login Error: ")+error.message
-    );
-
-  }finally{
-
-    button.disabled=false;
-    button.textContent=t("sendLogin");
-  }
+document.getElementById("forgotPassword").addEventListener("click",async()=>{
+  clearAuthMessage();
+  const email=document.getElementById("authEmail").value.trim().toLowerCase();
+  if(!email){setAuthMessage("Enter your registered email address first.",true);return;}
+  try{
+    const redirectTo=new URL(location.href);redirectTo.searchParams.delete("admin");redirectTo.hash="";
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:redirectTo.toString()});
+    if(error)throw error;
+    setAuthMessage("If this email is registered, a password reset link will be sent. Please check your inbox.");
+  }catch(error){setAuthMessage(error.message,true);}
 });
 
 async function checkAdmin(){
-
   const {data,error}=await db.auth.getSession();
-
-  if(error){
-    console.error(error);
-    return;
-  }
-
+  if(error){console.error(error);showLogin();return;}
   const session=data.session;
-
-  const isAdmin=session&&
-    session.user.email?.toLowerCase()===ADMIN_EMAIL;
-
-  const adminRoute=
-    new URLSearchParams(window.location.search).get("admin")==="1";
-
-  if(isAdmin){
-
-    document.getElementById("loginPanel").classList.add("hidden");
-    document.getElementById("adminPanel").classList.remove("hidden");
-
-    document.getElementById("adminEmailDisplay").textContent=
-      t("loggedAs")+session.user.email;
-
-    await loadAdminNews();
-
-  }else{
-
+  const verified=!!session?.user?.email_confirmed_at;
+  const isAdmin=verified&&session.user.email?.toLowerCase()===ADMIN_EMAIL;
+  if(!verified){
     document.getElementById("adminPanel").classList.add("hidden");
-
-    if(session)await db.auth.signOut();
-
-    if(adminRoute)showLogin();
+    showLogin();setAuthMode("login");return;
+  }
+  if(adminRoute){
+    if(isAdmin){
+      hideLogin();document.getElementById("adminPanel").classList.remove("hidden");
+      document.getElementById("adminEmailDisplay").textContent=t("loggedAs")+session.user.email;
+      await loadAdminNews();
+    }else{
+      document.getElementById("adminPanel").classList.add("hidden");
+      showLogin();setAuthMode("login");
+      setAuthMessage("Administrator access is restricted.",true);
+    }
+  }else{
+    if(isAdmin)document.getElementById("adminPanel").classList.add("hidden");
+    hideLogin();
   }
 }
 
 async function logout(){
-
   await db.auth.signOut();
-
   document.getElementById("adminPanel").classList.add("hidden");
-  document.getElementById("loginPanel").classList.remove("hidden");
-
-  alert(
-    currentLanguage==="ta"
-      ?"நிர்வாகி வெளியேறிவிட்டார்."
-      :"Admin logged out."
-  );
+  showLogin();setAuthMode("login");
+  setAuthMessage("You have been logged out.");
 }
 
 // ==========================================
@@ -2003,7 +2057,8 @@ function renderPublicNews(news){
       :(item.title_en||item.content_en);
 
     const matchesCategory=
-      !currentCategory||item.category===currentCategory||\n      (currentCategory==="தமிழகம்"&&item.category==="தமிழ்நாடு");
+      !currentCategory||item.category===currentCategory||
+      (currentCategory==="தமிழகம்"&&item.category==="தமிழ்நாடு");
 
     return matchesLanguage&&matchesCategory;
   });
@@ -2262,12 +2317,11 @@ window.addEventListener("popstate",renderRoute);
 // AUTH STATE
 // ==========================================
 
-db.auth.onAuthStateChange(()=>{
-
-  setTimeout(()=>{
-    checkAdmin();
+db.auth.onAuthStateChange((_event,session)=>{
+  setTimeout(async()=>{
+    await checkAdmin();
+    if(session?.user?.email_confirmed_at&&!adminRoute){await loadPublicNews();renderRoute();}
   },0);
-
 });
 
 // ==========================================
@@ -2278,11 +2332,13 @@ db.auth.onAuthStateChange(()=>{
 
   setLanguage(currentLanguage);
 
+  setAuthMode("login");
   await checkAdmin();
-
-  await loadPublicNews();
-
-  renderRoute();
+  const {data}=await db.auth.getSession();
+  if(data.session?.user?.email_confirmed_at&&!adminRoute){
+    await loadPublicNews();
+    renderRoute();
+  }
 
 })();
 </script>
