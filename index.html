@@ -113,10 +113,45 @@ header{
 
 .editor-name{
   text-align:left;
-  line-height:1.7;
   font-size:20px;
   font-weight:700;
   color:#222222;
+  width:300px;
+  height:58px;
+  perspective:900px;
+  display:flex;
+  align-items:center;
+}
+
+.editor-name-flipper{
+  position:relative;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  animation:editorNameFlip 8s ease-in-out infinite;
+}
+
+.editor-name-face{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+
+.editor-name-english{
+  transform:rotateY(180deg);
+}
+
+@keyframes editorNameFlip{
+  0%,35%{transform:rotateY(0deg)}
+  45%,90%{transform:rotateY(180deg)}
+  100%{transform:rotateY(360deg)}
 }
 
 /* TOP BAR */
@@ -511,7 +546,11 @@ footer a:hover{
     height:75px;
   }
 
-  .editor-name{font-size:13px}
+  .editor-name{
+    font-size:13px;
+    width:190px;
+    height:48px;
+  }
 
   .top{
     justify-content:center;
@@ -551,8 +590,15 @@ footer a:hover{
          src="Vinoth%20Ramakrishnan.jpg"
          alt="Editor">
 
-    <div class="editor-name">
-      <div id="editorLabel">ஆசிரியர்: வினோத் ராமகிருஷ்ணன்</div>
+    <div class="editor-name" aria-label="Editor: Vinoth Ramakrishnan">
+      <div class="editor-name-flipper">
+        <div class="editor-name-face editor-name-tamil">
+          ஆசிரியர்: வினோத் ராமகிருஷ்ணன்
+        </div>
+        <div class="editor-name-face editor-name-english">
+          Editor: Vinoth Ramakrishnan
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -571,13 +617,15 @@ footer a:hover{
 
 <nav id="categoryNav">
   <a href="#" data-ta="முகப்பு" data-en="Home">முகப்பு</a>
-  <a href="#latest" data-ta="தமிழ்நாடு" data-en="Tamil Nadu">தமிழ்நாடு</a>
+  <a href="#latest" data-ta="தமிழகம்" data-en="Tamil Nadu">தமிழகம்</a>
   <a href="#latest" data-ta="இந்தியா" data-en="India">இந்தியா</a>
   <a href="#latest" data-ta="உலகம்" data-en="World">உலகம்</a>
-  <a href="#latest" data-ta="அரசியல்" data-en="Politics">அரசியல்</a>
   <a href="#latest" data-ta="சினிமா" data-en="Cinema">சினிமா</a>
   <a href="#latest" data-ta="விளையாட்டு" data-en="Sports">விளையாட்டு</a>
+  <a href="#latest" data-ta="ஜோதிடம்" data-en="Astrology">ஜோதிடம்</a>
+  <a href="#latest" data-ta="ஆன்மிகம்" data-en="Spirituality">ஆன்மிகம்</a>
   <a href="#latest" data-ta="வணிகம்" data-en="Business">வணிகம்</a>
+  <a href="#latest" data-ta="சிறப்புக் கட்டுரைகள்" data-en="Special Articles">சிறப்புக் கட்டுரைகள்</a>
 </nav>
 
 <main>
@@ -666,13 +714,15 @@ footer a:hover{
         <label id="categoryLabel" for="category">செய்தி வகை *</label>
 
         <select id="category" required>
-          <option value="தமிழ்நாடு">தமிழ்நாடு</option>
+          <option value="தமிழகம்">தமிழகம்</option>
           <option value="இந்தியா">இந்தியா</option>
           <option value="உலகம்">உலகம்</option>
-          <option value="அரசியல்">அரசியல்</option>
           <option value="சினிமா">சினிமா</option>
           <option value="விளையாட்டு">விளையாட்டு</option>
+          <option value="ஜோதிடம்">ஜோதிடம்</option>
+          <option value="ஆன்மிகம்">ஆன்மிகம்</option>
           <option value="வணிகம்">வணிகம்</option>
+          <option value="சிறப்புக் கட்டுரைகள்">சிறப்புக் கட்டுரைகள்</option>
         </select>
       </div>
 
@@ -1266,7 +1316,7 @@ published:"வெளியிடப்பட்டது",
 draftStatus:"வரைவு",
 edit:"திருத்து",
 delete:"நீக்கு",
-categoryNames:["தமிழ்நாடு","இந்தியா","உலகம்","அரசியல்","சினிமா","விளையாட்டு","வணிகம்"],
+categoryNames:["தமிழகம்","இந்தியா","உலகம்","சினிமா","விளையாட்டு","ஜோதிடம்","ஆன்மிகம்","வணிகம்","சிறப்புக் கட்டுரைகள்"],
 loginDenied:"இந்த மின்னஞ்சலுக்கு நிர்வாகி அனுமதி இல்லை.",
 loginSent:"உள்நுழைவு இணைப்பு உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டுள்ளது.",
 saving:"சேமிக்கப்படுகிறது...",
@@ -1321,7 +1371,7 @@ published:"PUBLISHED",
 draftStatus:"DRAFT",
 edit:"Edit",
 delete:"Delete",
-categoryNames:["Tamil Nadu","India","World","Politics","Cinema","Sports","Business"],
+categoryNames:["Tamil Nadu","India","World","Cinema","Sports","Astrology","Spirituality","Business","Special Articles"],
 loginDenied:"This email is not authorised as an administrator.",
 loginSent:"The login link has been sent to your email.",
 saving:"Saving...",
@@ -1345,12 +1395,19 @@ function t(key){
 
 function categoryName(category){
 
+  // Keep older Tamil Nadu records visible under the renamed "தமிழகம்" category.
+  const legacyCategoryMap = {
+    "தமிழ்நாடு":"தமிழகம்"
+  };
+
+  const normalizedCategory = legacyCategoryMap[category] || category;
+
   const categories=[
-    "தமிழ்நாடு","இந்தியா","உலகம்",
-    "அரசியல்","சினிமா","விளையாட்டு","வணிகம்"
+    "தமிழகம்","இந்தியா","உலகம்","சினிமா","விளையாட்டு",
+    "ஜோதிடம்","ஆன்மிகம்","வணிகம்","சிறப்புக் கட்டுரைகள்"
   ];
 
-  const index=categories.indexOf(category);
+  const index=categories.indexOf(normalizedCategory);
 
   return index>=0
     ?translations[currentLanguage].categoryNames[index]
@@ -1385,7 +1442,6 @@ function setLanguage(lang){
   const d=translations[lang];
 
   document.getElementById("tagline").textContent=d.tagline;
-  document.getElementById("editorLabel").textContent=d.editor;
   document.getElementById("topMessage").textContent=d.top;
   document.getElementById("breaking").textContent=d.breaking;
   document.getElementById("welcomeTitle").textContent=d.welcomeTitle;
@@ -1769,7 +1825,7 @@ function editNews(id){
   document.getElementById("editId").value=item.id;
   document.getElementById("titleTa").value=item.title_ta||"";
   document.getElementById("titleEn").value=item.title_en||"";
-  document.getElementById("category").value=item.category||"தமிழ்நாடு";
+  document.getElementById("category").value=(item.category==="தமிழ்நாடு"?"தமிழகம்":(item.category||"தமிழகம்"));
   document.getElementById("contentTa").value=item.content_ta||"";
   document.getElementById("contentEn").value=item.content_en||"";
   document.getElementById("imageUrl").value=item.image_url||"";
@@ -1947,7 +2003,7 @@ function renderPublicNews(news){
       :(item.title_en||item.content_en);
 
     const matchesCategory=
-      !currentCategory||item.category===currentCategory;
+      !currentCategory||item.category===currentCategory||\n      (currentCategory==="தமிழகம்"&&item.category==="தமிழ்நாடு");
 
     return matchesLanguage&&matchesCategory;
   });
