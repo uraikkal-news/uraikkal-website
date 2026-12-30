@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<title>URAIKKAL | உரைக்கல் - நிமிர்ந்துநில்</title>
+<title>URAIKKAL | உரைக்கல் - நிமிர்ந்து நில்</title>
 <meta name="description" content="URAIKKAL - தமிழ் மற்றும் ஆங்கில செய்தி இணையதளம்">
 
 <style>
@@ -543,7 +543,7 @@ footer a:hover{
   <div class="brand">உரைக்கல்</div>
 
   <div class="tagline" id="tagline">
-    நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்
+    நிமிர்ந்து நில் — இது வெளிச்சத்தின் வாசல்
   </div>
 
   <div class="editor">
@@ -585,7 +585,7 @@ footer a:hover{
 <div class="breaking" id="breaking">முக்கிய செய்திகள்</div>
 
 <section class="welcome">
-  <h1 id="welcomeTitle">உரைக்கல் — நிமிர்ந்துநில்</h1>
+  <h1 id="welcomeTitle">உரைக்கல் — நிமிர்ந்து நில்</h1>
   <p id="welcomeText">இது வெளிச்சத்தின் வாசல்</p>
   <p id="welcomeSubtext">உண்மையான செய்திகள் • நேர்மையான பார்வை</p>
 </section>
@@ -752,7 +752,7 @@ footer a:hover{
 
 <footer>
   <p><strong>URAIKKAL | உரைக்கல்</strong></p>
-  <p id="footerTagline">நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்</p>
+  <p id="footerTagline">நிமிர்ந்து நில் — இது வெளிச்சத்தின் வாசல்</p>
   <p><a href="contact.html">Contact Us | தொடர்புக்கு</a></p>
   <p>© 2026 URAIKKAL. All Rights Reserved.</p>
 </footer>
@@ -770,7 +770,6 @@ const ADMIN_EMAIL = "skvfamily.2025@gmail.com";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-
 // ==========================================
 // GOOGLE APPS SCRIPT TRANSLATION
 // ==========================================
@@ -786,7 +785,6 @@ let translationPromises = {};
 
 let titleEnglishManuallyEdited = false;
 let contentEnglishManuallyEdited = false;
-
 
 // ==========================================
 // FLYING TEXT ANIMATION
@@ -857,7 +855,6 @@ function animateFlyingText(selector){
   });
 }
 
-
 // ==========================================
 // SPLIT LONG TEXT
 // ==========================================
@@ -893,7 +890,6 @@ function splitTextIntoChunks(text,maxLength=TRANSLATION_CHUNK_SIZE){
 
   return chunks;
 }
-
 
 // ==========================================
 // JSONP TRANSLATION
@@ -982,7 +978,6 @@ function translateText(text){
   });
 }
 
-
 // ==========================================
 // TRANSLATION STATUS
 // ==========================================
@@ -1000,7 +995,6 @@ function setTranslationStatus(field,message,isError=false){
   element.textContent=message;
   element.style.color=isError?"#b71c1c":"#18783b";
 }
-
 
 // ==========================================
 // TRANSLATE LONG TEXT SEQUENTIALLY
@@ -1031,7 +1025,6 @@ async function translateLongText(text,field,version){
 
   return translatedChunks.join("\n\n");
 }
-
 
 // ==========================================
 // PERFORM TRANSLATION
@@ -1151,7 +1144,6 @@ function performTranslation(field,force=false){
   return operation;
 }
 
-
 // ==========================================
 // AUTOMATIC TRANSLATION AFTER 2 SECONDS
 // ==========================================
@@ -1180,7 +1172,6 @@ function scheduleTranslation(field){
   },2000);
 }
 
-
 // ==========================================
 // INPUT EVENTS
 // ==========================================
@@ -1200,7 +1191,6 @@ document.getElementById("titleEn").addEventListener("input",()=>{
 document.getElementById("contentEn").addEventListener("input",()=>{
   contentEnglishManuallyEdited=true;
 });
-
 
 // ==========================================
 // BLUR EVENTS
@@ -1224,7 +1214,6 @@ document.getElementById("contentTa").addEventListener("blur",()=>{
   }
 });
 
-
 // ==========================================
 // WEBSITE VARIABLES
 // ==========================================
@@ -1239,11 +1228,11 @@ let currentCategory="";
 const translations={
 
 ta:{
-tagline:"நிமிர்ந்துநில் — இது வெளிச்சத்தின் வாசல்",
+tagline:"நிமிர்ந்து நில் — இது வெளிச்சத்தின் வாசல்",
 editor:"ஆசிரியர்: வினோத் ராமகிருஷ்ணன்",
 top:"தமிழ் செய்திகளின் புதிய வாசல்",
 breaking:"முக்கிய செய்திகள்",
-welcomeTitle:"உரைக்கல் — நிமிர்ந்துநில்",
+welcomeTitle:"உரைக்கல் — நிமிர்ந்து நில்",
 welcomeText:"இது வெளிச்சத்தின் வாசல்",
 welcomeSub:"உண்மையான செய்திகள் • நேர்மையான பார்வை",
 latest:"சமீபத்திய செய்திகள்",
@@ -1350,7 +1339,6 @@ articleNotFound:"Article not found."
 
 };
 
-
 function t(key){
   return translations[currentLanguage][key]||key;
 }
@@ -1379,7 +1367,6 @@ function escapeHTML(value){
     "'":"&#39;"
   }[char]));
 }
-
 
 // ==========================================
 // LANGUAGE SWITCHING
@@ -1452,7 +1439,6 @@ function setLanguage(lang){
   if(adminCache.length)renderAdminNews();
 }
 
-
 // ==========================================
 // COMMON MESSAGE FUNCTIONS
 // ==========================================
@@ -1481,7 +1467,6 @@ function showMessage(id,message){
 function hideMessage(id){
   document.getElementById(id).classList.add("hidden");
 }
-
 
 // ==========================================
 // ADMIN LOGIN
@@ -1539,7 +1524,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(e)
   }
 });
 
-
 async function checkAdmin(){
 
   const {data,error}=await db.auth.getSession();
@@ -1577,7 +1561,6 @@ async function checkAdmin(){
   }
 }
 
-
 async function logout(){
 
   await db.auth.signOut();
@@ -1591,7 +1574,6 @@ async function logout(){
       :"Admin logged out."
   );
 }
-
 
 // ==========================================
 // SAVE NEWS
@@ -1702,7 +1684,6 @@ document.getElementById("newsForm").addEventListener("submit",async function(e){
   }
 });
 
-
 // ==========================================
 // LOAD ADMIN NEWS
 // ==========================================
@@ -1725,7 +1706,6 @@ async function loadAdminNews(){
 
   renderAdminNews();
 }
-
 
 function renderAdminNews(){
 
@@ -1773,7 +1753,6 @@ function renderAdminNews(){
   `).join("");
 }
 
-
 // ==========================================
 // EDIT NEWS
 // ==========================================
@@ -1809,7 +1788,6 @@ function editNews(id){
   });
 }
 
-
 // ==========================================
 // DELETE NEWS
 // ==========================================
@@ -1830,7 +1808,6 @@ async function deleteNews(id){
   await loadAdminNews();
   await loadPublicNews();
 }
-
 
 // ==========================================
 // RESET NEWS FORM
@@ -1856,7 +1833,6 @@ function resetNewsForm(){
 
   setLanguage(currentLanguage);
 }
-
 
 // ==========================================
 // LOAD PUBLIC NEWS
@@ -1892,7 +1868,6 @@ async function loadPublicNews(){
   else renderPublicNews(newsCache);
 }
 
-
 // ==========================================
 // CATEGORY FILTER
 // ==========================================
@@ -1917,7 +1892,6 @@ function setCategory(category){
     heading.scrollIntoView({behavior:"smooth"});
   }
 }
-
 
 document.querySelectorAll("#categoryNav a").forEach(link=>{
 
@@ -1949,7 +1923,6 @@ document.querySelectorAll("#categoryNav a").forEach(link=>{
     }
   });
 });
-
 
 // ==========================================
 // PUBLIC NEWS LIST
@@ -2058,7 +2031,6 @@ function renderPublicNews(news){
   }).join("");
 }
 
-
 // ==========================================
 // OPEN FULL ARTICLE
 // ==========================================
@@ -2075,7 +2047,6 @@ function openArticle(id){
   renderRoute();
 }
 
-
 function closeArticle(){
 
   const url=new URL(window.location.href);
@@ -2087,7 +2058,6 @@ function closeArticle(){
   renderRoute();
 }
 
-
 // ==========================================
 // FULL ARTICLE VIEW
 // ==========================================
@@ -2097,10 +2067,10 @@ function renderArticle(){
   const article=newsCache.find(
     item=>String(item.id)===String(currentArticleId)
   );
+  if(!article){
 
   const view=document.getElementById("articleView");
 
-  if(!article){
 
     view.innerHTML=
       '<p>'+escapeHTML(t("articleNotFound"))+'</p>';
@@ -2196,7 +2166,6 @@ function renderArticle(){
   `;
 }
 
-
 // ==========================================
 // ROUTE HANDLING
 // ==========================================
@@ -2233,7 +2202,6 @@ function renderRoute(){
 
 window.addEventListener("popstate",renderRoute);
 
-
 // ==========================================
 // AUTH STATE
 // ==========================================
@@ -2245,7 +2213,6 @@ db.auth.onAuthStateChange(()=>{
   },0);
 
 });
-
 
 // ==========================================
 // START WEBSITE
